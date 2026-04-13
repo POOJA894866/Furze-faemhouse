@@ -1,0 +1,132 @@
+/* ──────────────────────────────────────────────────────────────
+   SECTION 7 · CARDS GRID
+   White bg, 3-column image cards (rounded, 4:3 ratio)
+   ─────────────────────────────────────────────────────────────── */
+
+.cards-grid {
+  background: #ffffff;
+  padding: 80px 32px;
+}
+
+.cards-grid__header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 60px;
+}
+
+.cards-grid__tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1a1a;
+  background: rgba(26, 26, 26, 0.08);
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+.cards-grid__heading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1a1a1a;
+  margin: 0 0 16px;
+}
+
+.cards-grid__subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #555555;
+  margin: 0;
+}
+
+/* 3-column grid */
+.cards-grid__items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto 60px;
+}
+
+/* Individual card */
+.card-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card-item__image-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.card-item__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.card-item__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.card-item__heading {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.card-item__body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #555555;
+  margin: 0;
+}
+
+/* Footer CTA */
+.cards-grid__footer {
+  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .cards-grid__items {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cards-grid {
+    padding: 60px 16px;
+  }
+
+  .cards-grid__items {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .cards-grid__footer {
+    display: flex;
+    justify-content: center;
+  }
+}

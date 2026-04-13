@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Furze Farmhouse – Experience the Soul of the Scottish Countryside</title>
+
+  <!--
+  ════════════════════════════════════════════════════════════════
+  FURZE FARMHOUSE — Homepage (index.html)
+  ════════════════════════════════════════════════════════════════
+  Content is managed via content.json.
+  Images live in assets/ — see assets/README.md for filenames.
+
+  PAGE STRUCTURE (top → bottom)
+  ─────────────────────────────
+  NAV   Fixed top bar: logo · links · Book CTA
+  S1    Hero — full-viewport bg image + headline
+  S2    Feature list — 5 alternating image/text rows (white bg)
+  S3    Retreat — light-blue split, hot tub & garden sub-features
+  S4    Process — 3-step booking cards inside dashed border box
+  S5    Amenities — blue bg, 4-col SVG icon grid
+  S6    Family — light-blue split, large stat numbers
+  S7    Activities — white bg, 3-col image cards
+  S8    Hosting — blue bg, centred header + accordion list
+  S9    Escape — white bg, centred header + split divider list
+  S10   Details — blue bg, 3 outlined stat boxes
+  S11   Place / Newburgh — light-blue bg, location pairs + photo
+  S12   FAQ — white bg, JS-toggled accordion (first item open)
+  S13   CTA Escape — light-blue bg, headline + wide bedroom image
+  S14   Contact — blue bg, info column + embedded Google Map
+  S15   Newsletter — white bg, email sign-up form
+  FTR   Footer — blue bg, nav links, social icons, legal bar
+  ════════════════════════════════════════════════════════════════
+  -->
+
+  <!--
+  FONTS
+  Playfair Display (700,800) → all section headings (h1–h3)
+  DM Sans (300,400,500)      → body copy, nav, buttons
+  Loaded via Google Fonts with preconnect hints for performance.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+
+    /* ══════════════════════════════════════════════════════════════
+       CSS DESIGN TOKENS
+       All brand colours and font stacks in one place.
+       ──────────────────────────────────────────────────────────────
+       --color-bg              white page background
+       --color-text            dark primary text #1a1a1a
+       --color-text-muted      secondary / body copy #555
+       --color-tag             small category label colour
+       --color-border          dark outlined-button border
+       --color-nav-link        nav anchor colour
+       --color-btn-primary-bg  filled-black button background
+       --color-btn-primary-txt filled-black button text
+       --font-display          Playfair Display — headings
+       --font-body             DM Sans — body, nav, buttons
+       --nav-height            fixed nav height; hero offsets by this
+    ══════════════════════════════════════════════════════════════ */
+    :root {
+      --color-bg:               #ffffff;
+      --color-text:             #1a1a1a;
+      --color-text-muted:       #555555;
+      --color-tag:              #1a1a1a;
+      --color-border:           #1a1a1a;
+      --color-nav-link:         #1a1a1a;
+      --color-btn-primary-bg:   #1a1a1a;
+      --color-btn-primary-text: #ffffff;
+      --font-display:           'Playfair Display', Georgia, serif;
+      --font-body:              'DM Sans', system-ui, sans-serif;
+      --nav-height:             56px;
+    }
+
+
+    /* ── GLOBAL RESET ──────────────────────────────────────────────
+       Universal box-sizing so padding never expands element widths.
+       Smooth scroll animates anchor link navigation.
+       Images are block to remove inline spacing gaps.
+    ─────────────────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+
+    /* ── NAVIGATION ────────────────────────────────────────────────
+       Fixed to viewport top, stays visible on scroll.
+       backdrop-filter blur keeps it readable over images.
+       Three zones: logo left · links centre · Book CTA right.
+       Hero has margin-top: var(--nav-height) to avoid being hidden.
+       .nav__book uses its own class (not the shared .btn system)
+       to control its appearance independently from section buttons.
+    ─────────────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+    /* Logo: circular dark icon + two-line stacked brand name */
+    .nav__logo { display: flex; align-items: center; gap: 10px; }
+    .nav__logo-icon {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #1a1a1a; display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0;
+    }
+    .nav__logo-icon svg { width: 22px; height: 22px; fill: #fff; }
+    .nav__logo-name { font-family: var(--font-body); font-size: 13px; font-weight: 500; line-height: 1.3; color: var(--color-text); }
+    .nav__logo-name span { display: block; } /* stacks "Furze" above "Farmhouse" */
+    /* Centre links */
+    .nav__links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav__links a { font-size: 13.5px; font-weight: 400; color: var(--color-nav-link); letter-spacing: 0.01em; }
+    .nav__links a:hover { opacity: 0.65; }
+    /* "More" has an inline chevron dropdown indicator */
+    .nav__more { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+    .nav__more-chevron { width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
+    .nav__more-chevron svg { width: 12px; height: 12px; stroke: currentColor; fill: none; }
+    /* Filled black Book CTA — right zone */
+    .nav__book {
+      background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text);
+      font-family: var(--font-body); font-size: 13.5px; font-weight: 500;
+      padding: 9px 22px; border-radius: 4px; border: none;
+      cursor: pointer; letter-spacing: 0.01em; transition: opacity 0.18s;
+    }
+    .nav__book:hover { opacity: 0.82; }
+
+
+    /* ── SECTION 1 · HERO ──────────────────────────────────────────
+       Full-viewport-height (minus nav) background image.
+       Layered (bottom → top):
+         .hero__image-fallback  green gradient while img loads
+         .hero__image           farmhouse exterior photo
+         .hero__overlay         dark gradient for text legibility
+         .hero__content         centred heading, body, two buttons
+       Uses loading="eager" — it's above the fold.
+       Buttons: btn--outline-white on both Explore and Book.
+    ─────────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative; margin-top: var(--nav-height);
+      width: 100%; height: calc(100vh - var(--nav-height)); min-height: 520px; overflow: hidden;
+    }
+    .hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: brightness(0.72); }
+    .hero__image-fallback { position: absolute; inset: 0; background: linear-gradient(160deg, #b0c4b1 0%, #7a9e7e 40%, #4a6741 100%); }
+    .hero__overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.35) 60%, rgba(0,0,0,0.52) 100%); }
+    .hero__content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; padding-top: 60px; }
+    .hero__heading { font-family: var(--font-display); font-size: clamp(34px, 5vw, 58px); font-weight: 800; line-height: 1.12; color: #ffffff; max-width: 620px; margin-bottom: 20px; letter-spacing: -0.01em; }
+    .hero__body { font-size: 15px; font-weight: 400; line-height: 1.65; color: rgba(255,255,255,0.90); max-width: 480px; margin-bottom: 30px; }
+    .hero__ctas { display: flex; gap: 14px; } /* inline row of two outline-white buttons */
+
+
+    /* ══════════════════════════════════════════════════════════════
+       BUTTON SYSTEM — complete catalogue used across all sections
+       ══════════════════════════════════════════════════════════════
+       Every button = base class .btn + ONE modifier below.
+
+       MODIFIER              APPEARANCE              USED ON BG
+       ────────────────────────────────────────────────────────────
+       btn--primary          black fill/white text    nav only
+       btn--primary-blue     #3366dd fill/white text  white, light-blue
+       btn--outline-dark     transparent/dark border  white, light-blue
+       btn--outline-white    transparent/white border blue
+       btn--text-arrow       no box/muted dark text   white, light-blue
+       btn--text-arrow-white no box/white text        blue
+
+       SIZE MODIFIER (stack with any above):
+       btn--sm               smaller padding + font
+
+       Quick reference:
+         Hero Explore / Book        → btn btn--outline-white
+         Feature cards Explore      → btn btn--outline-dark
+         Feature cards Learn More   → btn btn--text-arrow
+         Amenities Explore/Discover → btn btn--outline-white
+         FAQ Contact Us             → btn btn--primary-blue
+         CTA Book                   → btn btn--primary-blue
+         CTA Inquire                → btn btn--outline-dark
+         Contact Get Directions     → btn btn--outline-white btn--sm
+    ══════════════════════════════════════════════════════════════ */
+
+    /* Base — shared structure; border transparent keeps layout stable */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-body); font-size: 13.5px; font-weight: 500;
+      line-height: 1; padding: 10px 22px; border-radius: 4px;
+      border: 1.5px solid transparent; cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+      letter-spacing: 0.01em; white-space: nowrap; text-decoration: none;
+    }
+    /* Size modifier — smaller variant (e.g. Contact section Get Directions) */
+    .btn--sm { font-size: 12.5px; padding: 7px 16px; }
+
+    /* Filled black — nav Book button only */
+    .btn--primary { background: var(--color-btn-primary-bg); color: var(--color-btn-primary-text); border-color: var(--color-btn-primary-bg); }
+    .btn--primary:hover { opacity: 0.82; }
+
+    /* Filled brand blue — main conversion actions: Book, Contact Us, Sign up */
+    .btn--primary-blue { background: #3366dd; color: #ffffff; border-color: #3366dd; }
+    .btn--primary-blue:hover { background: #2a55c2; border-color: #2a55c2; }
+
+    /* Outlined dark — on white or light-blue (#b8ccee) backgrounds */
+    .btn--outline-dark { background: transparent; color: var(--color-text); border-color: var(--color-border); }
+    .btn--outline-dark:hover { background: rgba(0,0,0,0.04); }
+
+    /* Outlined white — on blue (#3366dd) backgrounds */
+    .btn--outline-white { background: transparent; color: #ffffff; border-color: rgba(255,255,255,0.80); }
+    .btn--outline-white:hover { background: rgba(255,255,255,0.12); }
+
+    /* Text + arrow dark — no border, muted text, on white or light-blue bg */
+    .btn--text-arrow { background: transparent; color: var(--color-text-muted); border-color: transparent; padding-left: 2px; padding-right: 2px; font-weight: 400; }
+    .btn--text-arrow:hover { color: var(--color-text); }
+
+    /* Text + arrow white — no border, white text, on blue bg */
+    .btn--text-arrow-white { background: transparent; color: rgba(255,255,255,0.82); border-color: transparent; padding-left: 2px; padding-right: 2px; font-weight: 400; }
+    .btn--text-arrow-white:hover { color: #ffffff; }
+
+
+    /* ── SECTION 2 · FEATURE LIST ──────────────────────────────────
+       Five alternating image-left/text-right rows on white bg.
+       Each <article class="feature"> = 2-col grid (image + text).
+       onerror on each img shows a coloured placeholder div when
+       the image file is missing during development.
+       Per-row buttons: btn--outline-dark + btn--text-arrow
+    ─────────────────────────────────────────────────────────────── */
+    .features { padding: 0; }
+    /* Single feature row — 2-col grid, centred, generous vertical padding */
+    .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 0; max-width: 960px; margin: 0 auto; padding: 88px 48px; align-items: center; }
+    /* Image column — capped width, rounded corners */
+    .feature__image-wrap { width: 100%; max-width: 340px; }
+    .feature__image-wrap img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 6px; display: block; background: #e8ebe6; }
+    /* Dev placeholder — toggled via onerror JS if image file missing */
+    .feature__img-placeholder { width: 100%; aspect-ratio: 4/3; border-radius: 6px; background: #d4ddd2; display: flex; align-items: center; justify-content: center; color: #8a9e88; font-size: 13px; }
+    /* Text column — padded left to create visual gap from image */
+    .feature__text { padding-left: 64px; }
+    /* Small category label e.g. "Essentials", "Highlights", "Comfort" */
+    .feature__tag { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; color: var(--color-tag); margin-bottom: 12px; }
+    .feature__heading { font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.12; color: var(--color-text); margin-bottom: 16px; letter-spacing: -0.01em; }
+    .feature__body { font-size: 14px; font-weight: 400; line-height: 1.70; color: var(--color-text-muted); max-width: 300px; margin-bottom: 24px; }
+    .feature__ctas { display: flex; align-items: center; gap: 6px; } /* outlined + text-arrow side by side */
+
+
+    /* ── SECTION 3 · RETREAT ───────────────────────────────────────
+       Background: light blue #b8ccee
+       2-col grid — text LEFT / countryside photo RIGHT.
+       Text side includes a 2-col sub-feature mini-grid (icon + label
+       + description) for "The hot tub" and "The garden".
+       Icons are inline stroke SVGs (dark colour on light bg).
+       Buttons: Explore (btn--outline-dark) · Learn More (btn--text-arrow)
+    ─────────────────────────────────────────────────────────────── */
+    .retreat { background: #b8ccee; padding: 80px 0; }
+    .retreat__inner { max-width: 960px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .retreat__tag { font-size: 11px; font-weight: 500; color: #1a1a1a; margin-bottom: 12px; }
+    .retreat__heading { font-family: var(--font-display); font-size: clamp(28px,3.5vw,40px); font-weight: 800; line-height: 1.12; color: #1a1a1a; margin-bottom: 16px; letter-spacing: -0.01em; }
+    .retreat__body { font-size: 14px; line-height: 1.7; color: #2a2a2a; margin-bottom: 28px; }
+    /* 2-col mini-feature grid below the body text */
+    .retreat__sub-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+    .retreat__sub-feature-icon { width: 28px; height: 28px; margin-bottom: 8px; opacity: 0.70; }
+    .retreat__sub-feature-icon svg { width: 100%; height: 100%; stroke: #1a1a1a; fill: none; stroke-width: 1.8; }
+    .retreat__sub-feature-label { font-size: 13.5px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .retreat__sub-feature-desc { font-size: 13px; color: #333; line-height: 1.55; }
+    /* Right-column photo */
+    .retreat__image { width: 100%; aspect-ratio: 4/3.5; object-fit: cover; border-radius: 10px; background: #ccc; }
+
+
+    /* ── SECTION 4 · PROCESS ───────────────────────────────────────
+       Background: white, content inside a dashed blue border box.
+       Tag "Process" appears in blue to match the dashed border.
+       3-col grid of photo cards — each card has:
+         · Full-bleed photo background
+         · Bottom-heavy dark gradient overlay
+         · Overlaid text: step number · heading · subline · link
+       Step links use .process__step-cta (white inline text, no box)
+       rather than the shared .btn system.
+    ─────────────────────────────────────────────────────────────── */
+    .process { background: #ffffff; padding: 80px 24px; }
+    /* Dashed blue container frames all 3 steps together */
+    .process__container { max-width: 900px; margin: 0 auto; border: 1.5px dashed #5599dd; border-radius: 8px; padding: 48px 40px 52px; }
+    .process__tag { text-align: center; font-size: 11px; font-weight: 500; color: #5599dd; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .process__heading { font-family: var(--font-display); font-size: clamp(30px,4vw,46px); font-weight: 800; text-align: center; color: #1a1a1a; line-height: 1.1; margin-bottom: 10px; }
+    .process__subtitle { text-align: center; font-size: 14px; color: #555; margin-bottom: 40px; }
+    .process__steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    /* Each card is position:relative so overlay + text can be absolute */
+    .process__step { border-radius: 8px; overflow: hidden; position: relative; background: #ccc; }
+    .process__step-img { width: 100%; aspect-ratio: 3/3.5; object-fit: cover; display: block; }
+    /* Bottom-heavy gradient over the photo for white text legibility */
+    .process__step-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.08) 55%, transparent 100%); }
+    /* Text block pinned to card bottom */
+    .process__step-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 18px; color: #fff; }
+    .process__step-number { font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; margin-bottom: 8px; opacity: 0.85; }
+    .process__step-heading { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+    .process__step-subline { font-size: 12px; opacity: 0.80; margin-bottom: 10px; }
+    /* Lightweight white text link — not using shared .btn to keep it minimal */
+    .process__step-cta { font-size: 12px; color: rgba(255,255,255,0.85); font-weight: 400; }
+    .process__step-cta:hover { color: #fff; }
+
+
+    /* ── SECTION 5 · AMENITIES ─────────────────────────────────────
+       Background: brand blue #3366dd
+       4-col icon grid. Each item: stroke SVG icon → bold heading
+       → optional body text → optional italic footnote → optional CTA.
+       Cols 1 & 2 have btn--outline-white buttons (Explore / Discover).
+       Cols 3 & 4 have body text only (no button).
+       Col 4 also has a small italic accessibility note.
+       Section footer: btn--text-arrow-white "Learn More →".
+    ─────────────────────────────────────────────────────────────── */
+    .amenities { background: #3366dd; padding: 72px 0; }
+    .amenities__inner { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+    .amenities__tag { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.80); margin-bottom: 12px; }
+    .amenities__heading { font-family: var(--font-display); font-size: clamp(28px,3.5vw,42px); font-weight: 800; line-height: 1.1; color: #fff; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .amenities__subtitle { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 48px; }
+    /* 4-col grid */
+    .amenities__grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 40px; margin-bottom: 40px; }
+    /* White stroke SVG icons */
+    .amenities__item-icon { width: 36px; height: 36px; margin-bottom: 14px; }
+    .amenities__item-icon svg { width: 100%; height: 100%; stroke: rgba(255,255,255,0.90); fill: none; stroke-width: 1.6; }
+    .amenities__item-heading { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.45; margin-bottom: 10px; }
+    .amenities__item-body { font-size: 13px; color: rgba(255,255,255,0.80); line-height: 1.6; margin-bottom: 10px; }
+    /* Italic accessibility disclaimer — col 4 only */
+    .amenities__item-note { font-size: 11.5px; font-style: italic; color: rgba(255,255,255,0.55); line-height: 1.55; }
+
+
+    /* ── SECTION 6 · FAMILY ────────────────────────────────────────
+       Background: light blue #b8ccee
+       2-col grid — photo LEFT / text RIGHT (reverse of Section 3).
+       Text side has: tag · heading · body · 2-col stats (4 / 3) · CTA.
+       Stats are large Playfair Display numbers with small labels.
+       Button: btn--text-arrow forced to dark colour via inline style.
+    ─────────────────────────────────────────────────────────────── */
+    .family { background: #b8ccee; padding: 80px 0; }
+    .family__inner { max-width: 960px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .family__image { width: 100%; aspect-ratio: 4/3.5; object-fit: cover; border-radius: 10px; background: #ccc; }
+    .family__tag { font-size: 11px; font-weight: 500; color: #1a1a1a; margin-bottom: 12px; }
+    .family__heading { font-family: var(--font-display); font-size: clamp(28px,3.5vw,40px); font-weight: 800; line-height: 1.12; color: #1a1a1a; margin-bottom: 16px; letter-spacing: -0.01em; }
+    .family__body { font-size: 14px; line-height: 1.7; color: #2a2a2a; margin-bottom: 28px; }
+    /* 2-col large number stats */
+    .family__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 28px; }
+    .family__stat-value { font-family: var(--font-display); font-size: 52px; font-weight: 800; color: #1a1a1a; line-height: 1; margin-bottom: 6px; }
+    .family__stat-label { font-size: 13px; color: #333; line-height: 1.45; }
+
+
+    /* ── SECTION 7 · ACTIVITIES ────────────────────────────────────
+       Background: white
+       Centred tag + heading + subtitle then 3-col photo card grid.
+       Each card: rounded photo → centred heading → centred body.
+       Footer: centred btn--outline-dark "Learn More →".
+    ─────────────────────────────────────────────────────────────── */
+    .activities { background: #ffffff; padding: 80px 0; }
+    .activities__inner { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+    .activities__tag { text-align: center; font-size: 11px; font-weight: 500; color: #555; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .activities__heading { font-family: var(--font-display); font-size: clamp(30px,4vw,46px); font-weight: 800; text-align: center; color: #1a1a1a; line-height: 1.1; margin-bottom: 12px; }
+    .activities__subtitle { text-align: center; font-size: 14px; color: #555; max-width: 480px; margin: 0 auto 48px; line-height: 1.6; }
+    /* 3-col card grid */
+    .activities__grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-bottom: 40px; }
+    .activities__card-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; margin-bottom: 18px; background: #ddd; display: block; }
+    .activities__card-heading { font-family: var(--font-display); font-size: 20px; font-weight: 800; line-height: 1.2; color: #1a1a1a; margin-bottom: 10px; text-align: center; }
+    .activities__card-body { font-size: 13.5px; color: #555; line-height: 1.6; text-align: center; }
+    .activities__footer { text-align: center; } /* centres the Learn More button */
+
+
+    /* ── SECTION 8 · HOSTING ───────────────────────────────────────
+       Background: brand blue #3366dd — TWO visual zones:
+       Zone A (.hosting__header): centred tag · heading · subtitle ·
+               Organize (outline-white) + Learn More (text-arrow-white)
+       Zone B (.hosting__split): 2-col — yoga photo LEFT,
+               static accordion (3 items, white dividers) RIGHT.
+       Accordion items are always visible (no JS toggle).
+    ─────────────────────────────────────────────────────────────── */
+    .hosting { background: #3366dd; padding: 80px 0; }
+    /* Zone A — centred header */
+    .hosting__header { max-width: 960px; margin: 0 auto; padding: 0 48px; text-align: center; margin-bottom: 52px; }
+    .hosting__tag { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.75); letter-spacing: 0.06em; margin-bottom: 12px; }
+    .hosting__heading { font-family: var(--font-display); font-size: clamp(30px,4vw,46px); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 14px; }
+    .hosting__subtitle { font-size: 14px; color: rgba(255,255,255,0.82); max-width: 440px; margin: 0 auto 24px; line-height: 1.6; }
+    .hosting__ctas { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    /* Zone B — split */
+    .hosting__split { max-width: 960px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .hosting__image { width: 100%; aspect-ratio: 4/4; object-fit: cover; border-radius: 10px; background: #ccc; }
+    /* Accordion items separated by semi-transparent white dividers */
+    .hosting__accordion-item { padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.25); }
+    .hosting__accordion-item:first-child { border-top: 1px solid rgba(255,255,255,0.25); }
+    .hosting__accordion-heading { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .hosting__accordion-body { font-size: 13.5px; color: rgba(255,255,255,0.80); line-height: 1.65; }
+
+
+    /* ── SECTION 9 · ESCAPE ────────────────────────────────────────
+       Background: white
+       Centred header (tag · heading · subtitle · CTA row), then
+       2-col split — window photo LEFT / divider list RIGHT.
+       Divider list: 3 items (Quiet mornings · Room to breathe ·
+       Lindores Abbey), each separated by top/bottom thin rules.
+       Buttons: Explore (btn--outline-dark) · Learn More (btn--text-arrow)
+    ─────────────────────────────────────────────────────────────── */
+    .escape { background: #fff; padding: 80px 0; }
+    /* Centred header — constrained for readability */
+    .escape__header { max-width: 960px; margin: 0 auto; padding: 0 48px; text-align: center; margin-bottom: 56px; }
+    .escape__tag { font-size: 11px; font-weight: 500; color: #555; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .escape__heading { font-family: var(--font-display); font-size: clamp(32px,4.5vw,50px); font-weight: 800; line-height: 1.1; color: #1a1a1a; margin-bottom: 16px; }
+    .escape__subtitle { font-size: 14px; color: #555; max-width: 460px; margin: 0 auto 24px; line-height: 1.65; }
+    .escape__ctas { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    /* 2-col split: photo left, divider list right */
+    .escape__split { max-width: 960px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .escape__image { width: 100%; aspect-ratio: 4/3.5; object-fit: cover; border-radius: 10px; background: #ccc; }
+    /* Divider list items with thin border top/bottom rules */
+    .escape__list-item { padding: 22px 0; border-bottom: 1px solid rgba(0,0,0,0.10); }
+    .escape__list-item:first-child { border-top: 1px solid rgba(0,0,0,0.10); }
+    .escape__list-heading { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 8px; }
+    .escape__list-body { font-size: 13.5px; color: #555; line-height: 1.65; }
+
+
+    /* ── SECTION 10 · DETAILS ──────────────────────────────────────
+       Background: brand blue #3366dd
+       Left-aligned tag · heading · subtitle (max 480px wide).
+       3-col grid of outlined stat boxes (white semi-transparent border).
+       Each box: large display number → bold label → small description.
+       Numbers: 4 (parking) · 3 (dogs) · 12 (garden steps).
+       Footer: single btn--outline-white "Learn More →".
+    ─────────────────────────────────────────────────────────────── */
+    .details { background: #3366dd; padding: 72px 0; }
+    .details__inner { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+    .details__tag { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.80); margin-bottom: 12px; }
+    .details__heading { font-family: var(--font-display); font-size: clamp(28px,3.5vw,42px); font-weight: 800; line-height: 1.1; color: #fff; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .details__subtitle { font-size: 14px; color: rgba(255,255,255,0.82); max-width: 480px; margin-bottom: 40px; line-height: 1.6; }
+    /* 3 outlined stat boxes */
+    .details__stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 36px; }
+    .details__stat-box { border: 1.5px solid rgba(255,255,255,0.35); border-radius: 6px; padding: 28px 24px 24px; }
+    .details__stat-value { font-family: var(--font-display); font-size: 56px; font-weight: 800; color: #fff; line-height: 1; margin-bottom: 16px; }
+    .details__stat-label { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .details__stat-desc { font-size: 12.5px; color: rgba(255,255,255,0.75); }
+
+
+    /* ── SECTION 11 · PLACE / NEWBURGH ────────────────────────────
+       Background: light blue #b8ccee
+       Very large display heading "Newburgh" + subtitle.
+       2-col split: location list LEFT / photo RIGHT.
+       Location list: two entries (Newburgh · Lindores Abbey),
+       each with heading, address, bold underline-on-hover link.
+    ─────────────────────────────────────────────────────────────── */
+    .place { background: #b8ccee; padding: 72px 0; }
+    .place__inner { max-width: 960px; margin: 0 auto; padding: 0 48px; }
+    .place__tag { font-size: 11px; font-weight: 500; color: #1a1a1a; margin-bottom: 12px; }
+    /* Very large display-size heading */
+    .place__heading { font-family: var(--font-display); font-size: clamp(36px,5vw,60px); font-weight: 800; color: #1a1a1a; line-height: 1.05; margin-bottom: 10px; }
+    .place__subtitle { font-size: 14px; color: #333; margin-bottom: 40px; line-height: 1.6; }
+    /* 2-col split */
+    .place__split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .place__locations { display: flex; flex-direction: column; gap: 32px; }
+    .place__location-heading { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+    .place__location-address { font-size: 13px; color: #333; margin-bottom: 8px; }
+    .place__location-link { font-size: 13px; font-weight: 600; color: #1a1a1a; text-decoration: none; }
+    .place__location-link:hover { text-decoration: underline; }
+    .place__image { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; background: #ccc; }
+
+
+    /* ── SECTION 12 · FAQ ──────────────────────────────────────────
+       Background: white — narrow centred column (max 620px).
+       5 accordion items toggled via inline onclick → .is-open class.
+       CSS: .faq__answer hidden by default, shown when .is-open present.
+       Chevron icon rotates 180° when item is open.
+       First item has "is-open" in the HTML so it starts expanded.
+       Below accordion: "Still have questions?" + btn--primary-blue CTA.
+    ─────────────────────────────────────────────────────────────── */
+    .faq { background: #fff; padding: 80px 0; }
+    .faq__inner { max-width: 620px; margin: 0 auto; padding: 0 24px; }
+    .faq__heading { font-family: var(--font-display); font-size: clamp(32px,4vw,48px); font-weight: 800; text-align: center; color: #1a1a1a; margin-bottom: 10px; }
+    .faq__subtitle { font-size: 14px; color: #555; text-align: center; margin-bottom: 48px; }
+    /* Each item — top border added; last item also gets bottom */
+    .faq__item { border-top: 1px solid rgba(0,0,0,0.12); }
+    .faq__item:last-of-type { border-bottom: 1px solid rgba(0,0,0,0.12); }
+    /* Clickable question row — flexbox pushes chevron to the right */
+    .faq__question { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; cursor: pointer; font-size: 14px; font-weight: 500; color: #1a1a1a; }
+    /* Chevron — rotates via CSS when .is-open on parent */
+    .faq__chevron { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.2s; }
+    .faq__chevron svg { width: 100%; height: 100%; stroke: #555; fill: none; stroke-width: 1.8; }
+    .faq__item.is-open .faq__chevron { transform: rotate(180deg); }
+    /* Answer hidden by default; shown when parent has .is-open */
+    .faq__answer { display: none; font-size: 13.5px; color: #555; line-height: 1.65; padding-bottom: 18px; }
+    .faq__item.is-open .faq__answer { display: block; }
+    /* "Still have questions?" callout below the accordion */
+    .faq__still { margin-top: 56px; text-align: center; }
+    .faq__still-heading { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: #1a1a1a; margin-bottom: 8px; }
+    .faq__still-body { font-size: 14px; color: #555; margin-bottom: 20px; }
+
+
+    /* ── SECTION 13 · CTA ESCAPE ───────────────────────────────────
+       Background: light blue #b8ccee — fully centred layout.
+       Heading · subtitle · two CTA buttons:
+         Book    → btn--primary-blue (filled blue)
+         Inquire → btn--outline-dark (transparent dark border)
+       Wide 16:9 bedroom photo sits below the buttons.
+    ─────────────────────────────────────────────────────────────── */
+    .cta-escape { background: #b8ccee; padding: 80px 0; }
+    .cta-escape__inner { max-width: 820px; margin: 0 auto; padding: 0 48px; text-align: center; }
+    .cta-escape__heading { font-family: var(--font-display); font-size: clamp(32px,4.5vw,52px); font-weight: 800; color: #1a1a1a; line-height: 1.1; margin-bottom: 14px; }
+    .cta-escape__subtitle { font-size: 14px; color: #333; margin-bottom: 24px; line-height: 1.6; }
+    .cta-escape__ctas { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 40px; }
+    /* Wide bedroom photo below CTA buttons — 16:9 ratio, rounded corners */
+    .cta-escape__image { width: 100%; max-width: 700px; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; margin: 0 auto; background: #ccc; display: block; }
+
+
+    /* ── SECTION 14 · CONTACT ──────────────────────────────────────
+       Background: brand blue #3366dd
+       2-col split: contact details LEFT / Google Maps embed RIGHT.
+       Left: tag · heading · subtitle, then 3 stacked contact items
+       (Email · Phone · Location), each with icon, label, subline,
+       and value link or btn--outline-white btn--sm button.
+       Right: .contact__map holds a responsive <iframe>.
+       ACTION: replace iframe src with your actual Google Maps embed URL.
+    ─────────────────────────────────────────────────────────────── */
+    .contact { background: #3366dd; padding: 72px 0; }
+    /* 2-col split */
+    .contact__inner { max-width: 960px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .contact__tag { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.75); margin-bottom: 12px; }
+    .contact__heading { font-family: var(--font-display); font-size: clamp(28px,3.5vw,42px); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 10px; }
+    .contact__subtitle { font-size: 14px; color: rgba(255,255,255,0.82); margin-bottom: 40px; }
+    /* Stacked list of contact methods */
+    .contact__items { display: flex; flex-direction: column; gap: 28px; }
+    .contact__item-icon { width: 22px; height: 22px; margin-bottom: 8px; }
+    .contact__item-icon svg { width: 100%; height: 100%; stroke: rgba(255,255,255,0.90); fill: none; stroke-width: 1.6; }
+    .contact__item-label { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .contact__item-sub { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 4px; }
+    .contact__item-link { font-size: 13.5px; color: rgba(255,255,255,0.90); font-weight: 500; }
+    .contact__item-link:hover { color: #fff; text-decoration: underline; }
+    /* Map container — aspect ratio maintained; iframe fills it completely */
+    .contact__map { width: 100%; aspect-ratio: 4/3; border-radius: 10px; overflow: hidden; background: #ccc; }
+    .contact__map iframe { width: 100%; height: 100%; border: none; display: block; }
+
+
+    /* ── SECTION 15 · NEWSLETTER ───────────────────────────────────
+       Background: white — centred column (max 640px).
+       Two-line large serif heading + subtitle.
+       Inline email form: input + submit button share a border edge
+       (input has no right border/radius; button has no left radius).
+       On mobile the form stacks vertically (see responsive block).
+       ACTION: wire form to your email marketing service.
+    ─────────────────────────────────────────────────────────────── */
+    .newsletter { background: #fff; padding: 88px 24px; }
+    .newsletter__inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter__heading { font-family: var(--font-display); font-size: clamp(34px,5vw,54px); font-weight: 800; color: #1a1a1a; line-height: 1.08; margin-bottom: 16px; letter-spacing: -0.02em; }
+    .newsletter__subtitle { font-size: 14px; color: #555; margin-bottom: 32px; }
+    /* Joined input + button — no gap */
+    .newsletter__form { display: flex; gap: 0; max-width: 500px; margin: 0 auto 12px; }
+    /* Input: no right border so it flows into button */
+    .newsletter__input { flex: 1; padding: 11px 18px; font-family: var(--font-body); font-size: 14px; border: 1.5px solid #ccc; border-right: none; border-radius: 4px 0 0 4px; outline: none; color: #1a1a1a; }
+    .newsletter__input:focus { border-color: #3366dd; } /* blue focus on the visible three sides */
+    /* Button: rounds only right corners to complete the joined shape */
+    .newsletter__submit { padding: 11px 22px; background: #3366dd; color: #fff; font-family: var(--font-body); font-size: 14px; font-weight: 500; border: none; border-radius: 0 4px 4px 0; cursor: pointer; transition: background 0.18s; }
+    .newsletter__submit:hover { background: #2a55c2; }
+    .newsletter__note { font-size: 12px; color: #999; } /* small disclaimer below form */
+
+
+    /* ── FOOTER ────────────────────────────────────────────────────
+       Background: brand blue #3366dd
+       Two rows separated by a semi-transparent white border:
+         .footer__main   — logo · 5 nav links · 5 social icons
+         .footer__bottom — © copyright left · 3 legal links right
+       Social icons are fill-based SVGs (no stroke).
+    ─────────────────────────────────────────────────────────────── */
+    .footer { background: #3366dd; }
+    /* Top row: logo / nav / social — flex, space-between */
+    .footer__main { max-width: 960px; margin: 0 auto; padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    /* Logo — same structure as nav logo but lighter colours for blue bg */
+    .footer__logo { display: flex; align-items: center; gap: 10px; }
+    .footer__logo-icon { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.20); display: flex; align-items: center; justify-content: center; }
+    .footer__logo-icon svg { width: 20px; height: 20px; fill: #fff; }
+    .footer__logo-name { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.80); line-height: 1.3; }
+    .footer__logo-name span { display: block; } /* stacks "Furze" above "Farmhouse" */
+    /* Centre nav links */
+    .footer__nav { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer__nav a { font-size: 13px; color: rgba(255,255,255,0.80); font-weight: 400; }
+    .footer__nav a:hover { color: #fff; }
+    /* Social icon row — fill SVGs */
+    .footer__social { display: flex; gap: 14px; align-items: center; }
+    .footer__social a { display: flex; }
+    .footer__social svg { width: 18px; height: 18px; fill: rgba(255,255,255,0.80); transition: fill 0.15s; }
+    .footer__social a:hover svg { fill: #fff; }
+    /* Bottom bar: copyright + legal — separated by white border-top */
+    .footer__bottom { max-width: 960px; margin: 0 auto; padding: 18px 48px; border-top: 1px solid rgba(255,255,255,0.18); display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .footer__copy { font-size: 12px; color: rgba(255,255,255,0.60); margin-right: auto; }
+    .footer__legal a { font-size: 12px; color: rgba(255,255,255,0.65); }
+    .footer__legal a:hover { color: #fff; text-decoration: underline; }
+
+
+    /* ── RESPONSIVE OVERRIDES — max-width 768px (tablet/mobile) ────
+       Applied when viewport is ≤ 768px wide.
+       ─────────────────────────────────────────────────────────────
+       Navigation    nav centre links hidden (logo + Book remain)
+       S1 Hero       heading drops to fixed 32px
+       S2 Features   rows collapse to 1 col; image fills full width
+       S3 S6 S8      2-col splits → 1 col (retreat, family, hosting)
+       S9 S14 S11    2-col splits → 1 col (escape, contact, place)
+       S4 S5 S7 S10  multi-col grids → 1 col (process, amenities,
+                     activities, details)
+       S3 S6 sub     inner 2-col sub-grids stay 2-col (retreat sub-
+                     features, family stats — still readable at 2 col)
+       S4             process container reduced padding
+       Footer        rows go vertical, left-aligned
+       S15 Newsletter form stacks vertically; border-radius adjusted
+    ─────────────────────────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .nav__links { display: none; } /* hide centre links on mobile */
+      .hero__heading { font-size: 32px; }
+      .feature { grid-template-columns: 1fr; padding: 56px 24px; }
+      .feature__image-wrap { max-width: 100%; }
+      .feature__text { padding-left: 0; padding-top: 32px; }
+      /* All 2-col section splits → single column */
+      .retreat__inner, .family__inner, .hosting__split,
+      .escape__split, .contact__inner, .place__split { grid-template-columns: 1fr; gap: 32px; padding: 0 24px; }
+      /* Multi-col grids → single column */
+      .process__steps, .amenities__grid, .activities__grid, .details__stats { grid-template-columns: 1fr; }
+      /* These 2-col inner grids stay 2-col — still compact enough */
+      .retreat__sub-features, .family__stats { grid-template-columns: 1fr 1fr; }
+      .process__container { padding: 28px 20px; }
+      /* Footer rows stack vertically */
+      .footer__main { flex-direction: column; align-items: flex-start; gap: 20px; padding: 32px 24px; }
+      .footer__bottom { padding: 16px 24px; flex-direction: column; align-items: flex-start; gap: 8px; }
+      /* Newsletter: input stacks above button; radii adjusted for vertical join */
+      .newsletter__form { flex-direction: column; }
+      .newsletter__input { border-right: 1.5px solid #ccc; border-radius: 4px 4px 0 0; }
+      .newsletter__submit { border-radius: 0 0 4px 4px; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       NAVIGATION
+       Fixed top bar — visible throughout scroll.
+       LEFT:   logo (circular icon + "Furze / Farmhouse" text)
+       CENTRE: 4 nav links — Explore Villa · Activities ·
+               Surroundings · More (chevron dropdown indicator)
+       RIGHT:  filled black "Book" CTA (.nav__book)
+       On mobile (≤768px) the centre links are hidden via CSS.
+       ACTION: wire the "More" dropdown and all link hrefs.
+  ══════════════════════════════════════════════════════════════════ -->
+  <nav class="nav">
+
+    <!-- Left: logo mark + brand name -->
+    <a class="nav__logo" href="/">
+      <div class="nav__logo-icon">
+        <!-- Swap this SVG path for your real logo mark, or use <img> -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C8 2 4 6 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4-4-8-8-8zm0 10.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 7.5 12 7.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
+      <div class="nav__logo-name">
+        <span>Furze</span>
+        <span>Farmhouse</span>
+      </div>
+    </a>
+
+    <!-- Centre: navigation links -->
+    <ul class="nav__links">
+      <li><a href="#explore-villa">Explore Villa</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#surroundings">Surroundings</a></li>
+      <li>
+        <!-- "More" — chevron is purely visual; wire dropdown JS if needed -->
+        <a href="#more" class="nav__more">
+          More
+          <span class="nav__more-chevron">
+            <svg viewBox="0 0 12 12" stroke-width="1.8"><polyline points="2,4 6,8 10,4"/></svg>
+          </span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Right: primary booking CTA -->
+    <a href="#book" class="nav__book">Book</a>
+
+  </nav>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 1 · HERO  [data-section="section-1-hero"]
+       Background: full-viewport photo layered under dark gradient.
+       Image file: assets/hero-farmhouse.jpg (stone farmhouse exterior)
+       Layers (bottom → top):
+         .hero__image-fallback  green gradient placeholder
+         .hero__image           actual farmhouse photo (eager load)
+         .hero__overlay         dark gradient for legibility
+         .hero__content         centred heading / body / 2 buttons
+       Buttons: Explore · Book — both btn btn--outline-white
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero" data-section="section-1-hero">
+
+    <!-- Green gradient — shows while hero image loads -->
+    <div class="hero__image-fallback"></div>
+
+    <!-- Hero photo — loading="eager" because it's above the fold.
+         Replace src with your hosted image path. -->
+    <img
+      class="hero__image"
+      src="assets/hero-farmhouse.jpg"
+      alt="Furze Farmhouse exterior – stone building with gardens"
+      loading="eager"
+    />
+
+    <!-- Semi-transparent dark gradient for text legibility -->
+    <div class="hero__overlay"></div>
+
+    <!-- Centred content block -->
+    <div class="hero__content">
+      <h1 class="hero__heading">
+        Experience the Soul of the<br>Scottish Countryside
+      </h1>
+      <p class="hero__body">
+        Escape to a beautifully restored farmhouse where contemporary luxury meets rustic charm.
+        Perched above the River Tay, The Furze Farmhouse offers the perfect blend of peace, space,
+        and adventure for families, groups, and four-legged friends.
+      </p>
+      <!-- Two ghost buttons on the hero image -->
+      <div class="hero__ctas">
+        <a href="#explore" class="btn btn--outline-white">Explore</a>
+        <a href="#book"    class="btn btn--outline-white">Book</a>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 2 · FEATURE LIST  [data-section="section-2-features"]
+       Background: white
+       Five <article class="feature"> rows — each is a 2-col grid:
+         LEFT  image (max 340px, 4:3, rounded)
+         RIGHT tag · heading · body · 2 buttons
+       The onerror attribute on each <img> shows a coloured
+       placeholder <div> if the file is missing during development.
+       Button pattern: btn--outline-dark + btn--text-arrow per row.
+  ══════════════════════════════════════════════════════════════════ -->
+  <main class="features" id="features" data-section="section-2-features">
+
+    <!-- ── Row 1 · Essentials — Dogs welcome in the garden ── -->
+    <!-- Image: assets/feature-dog.jpg -->
+    <article class="feature" id="feature-dogs">
+      <div class="feature__image-wrap">
+        <img src="assets/feature-dog.jpg" alt="White fluffy dog running through the garden" loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="feature__img-placeholder" style="display:none">🐾 Dog in garden</div>
+      </div>
+      <div class="feature__text">
+        <p class="feature__tag">Essentials</p>
+        <h2 class="feature__heading">Dogs welcome in&nbsp;the garden</h2>
+        <p class="feature__body">Three well-behaved dogs can stay with you. The fully fenced back garden keeps them safe and gives them room to roam.</p>
+        <div class="feature__ctas">
+          <a href="#explore"    class="btn btn--outline-dark">Explore</a>
+          <a href="#learn-more" class="btn btn--text-arrow">Learn More →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Row 2 · Highlights — Soak in the outdoor hot tub ── -->
+    <!-- Image: assets/feature-hot-tub.jpg -->
+    <article class="feature" id="feature-hot-tub">
+      <div class="feature__image-wrap">
+        <img src="assets/feature-hot-tub.jpg" alt="Outdoor hot tub with countryside views" loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="feature__img-placeholder" style="display:none">♨️ Hot tub</div>
+      </div>
+      <div class="feature__text">
+        <p class="feature__tag">Highlights</p>
+        <h2 class="feature__heading">Soak in the outdoor&nbsp;hot tub</h2>
+        <p class="feature__body">The villa opens itself to you completely. Four parking spaces sit ready, the garden stretches fenced and safe, and the hot tub waits for evening soaks under the Scottish sky.</p>
+        <div class="feature__ctas">
+          <a href="#explore"    class="btn btn--outline-dark">Explore</a>
+          <a href="#learn-more" class="btn btn--text-arrow">Learn More →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Row 3 · Comfort — Space and parking included ── -->
+    <!-- Image: assets/feature-garden-view.jpg -->
+    <article class="feature" id="feature-parking">
+      <div class="feature__image-wrap">
+        <img src="assets/feature-garden-view.jpg" alt="Garden path with open countryside and River Tay beyond" loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="feature__img-placeholder" style="display:none">🌿 Garden view</div>
+      </div>
+      <div class="feature__text">
+        <p class="feature__tag">Comfort</p>
+        <h2 class="feature__heading">Space and parking&nbsp;included</h2>
+        <p class="feature__body">WiFi and heating run through the house. The kitchen stands ready. Bed linen, towels, and a washing machine come as standard. Everything needed for a proper stay.</p>
+        <div class="feature__ctas">
+          <a href="#discover"   class="btn btn--outline-dark">Discover</a>
+          <a href="#learn-more" class="btn btn--text-arrow">Learn More →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Row 4 · Access — River views from every angle ── -->
+    <!-- Image: assets/feature-river-sunset.jpg -->
+    <article class="feature" id="feature-river-views">
+      <div class="feature__image-wrap">
+        <img src="assets/feature-river-sunset.jpg" alt="Sunset over the River Tay with golden sky reflections" loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="feature__img-placeholder" style="display:none">🌅 River sunset</div>
+      </div>
+      <div class="feature__text">
+        <p class="feature__tag">Access</p>
+        <h2 class="feature__heading">River views from every angle</h2>
+        <p class="feature__body">You have the run of the place from arrival to departure. The river views greet you from multiple angles. The patio and garden furniture invite you to settle in and stay awhile.</p>
+        <div class="feature__ctas">
+          <a href="#explore"    class="btn btn--outline-dark">Explore</a>
+          <a href="#learn-more" class="btn btn--text-arrow">Learn More →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- ── Row 5 · Explore — Lindores Abbey history ── -->
+    <!-- Image: assets/feature-lindores-abbey.jpg -->
+    <article class="feature" id="feature-lindores-abbey">
+      <div class="feature__image-wrap">
+        <img src="assets/feature-lindores-abbey.jpg" alt="Ivy-covered stone archway ruins of Lindores Abbey" loading="lazy"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="feature__img-placeholder" style="display:none">🏰 Lindores Abbey</div>
+      </div>
+      <div class="feature__text">
+        <p class="feature__tag">Explore</p>
+        <h2 class="feature__heading">Dive Deep into the History of Lindores Abbey</h2>
+        <p class="feature__body">Step back in time at Lindores Abbey, a site of global pilgrimage for history buffs and whisky lovers alike. Founded in 1191, this Tironensian abbey thrived for over 350 years as a center of power and hospitality.</p>
+        <div class="feature__ctas">
+          <a href="#discover"   class="btn btn--outline-dark">Discover</a>
+          <a href="#learn-more" class="btn btn--text-arrow">Learn More →</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 3 · RETREAT  [data-section="section-3-retreat"]
+       Background: light blue #b8ccee
+       Layout: 2-col grid — text LEFT / photo RIGHT
+       Text side: tag · heading · body · 2-col sub-feature mini-grid
+         (hot tub icon + garden fence icon, label, description)
+       then Explore + Learn More buttons.
+       Photo: assets/section3-garden-field.jpg (countryside field)
+       Buttons: btn--outline-dark · btn--text-arrow
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="retreat" id="retreat" data-section="section-3-retreat">
+    <div class="retreat__inner">
+
+      <!-- Left: tag, heading, body, icon grid, buttons -->
+      <div class="retreat__text">
+        <p class="retreat__tag">Retreat</p>
+        <h2 class="retreat__heading">Unwind in the hot tub and garden</h2>
+        <p class="retreat__body">The private hot tub sits in a fully fenced garden where you can soak under the Scottish sky. It's the kind of place where time slows down and the world feels far away.</p>
+
+        <!-- 2-col sub-feature grid: hot tub + garden fence -->
+        <div class="retreat__sub-features">
+          <div>
+            <!-- Inline SVG: hot tub outline icon -->
+            <div class="retreat__sub-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M2 12h20M2 16h20M6 8c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v4H6V8z"/></svg>
+            </div>
+            <p class="retreat__sub-feature-label">The hot tub</p>
+            <p class="retreat__sub-feature-desc">Ease into warm water after exploring the Tay valley.</p>
+          </div>
+          <div>
+            <!-- Inline SVG: garden fence icon -->
+            <div class="retreat__sub-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9v12M7 9v12M11 9v12M15 9v12M19 9v12M2 12h18M2 18h18M5 9l2-4 2 4M13 9l2-4 2 4"/></svg>
+            </div>
+            <p class="retreat__sub-feature-label">The garden</p>
+            <p class="retreat__sub-feature-desc">Fenced and safe for families and dogs alike.</p>
+          </div>
+        </div>
+
+        <!-- CTA row: outlined dark + text-arrow -->
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a href="#explore"    class="btn btn--outline-dark">Explore</a>
+          <a href="#learn-more" class="btn btn--text-arrow">Learn More →</a>
+        </div>
+      </div>
+
+      <!-- Right: countryside field photo -->
+      <!-- Image: assets/section3-garden-field.jpg -->
+      <div>
+        <img class="retreat__image" src="assets/section3-garden-field.jpg"
+          alt="Countryside field view with wooden fence and blue sky" loading="lazy" />
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 4 · PROCESS  [data-section="section-4-process"]
+       Background: white, framed in a dashed blue border container.
+       Tag "Process" appears in blue to match the dashed border.
+       3 photo cards in a row — each card overlays text on the photo:
+         Step number (One/Two/Three) · heading · subline · Learn More
+       Photos: step1-booking · step2-phone · step3-living-room
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="process" id="process" data-section="section-4-process">
+    <div class="process__container"><!-- dashed blue border wrapper -->
+      <p class="process__tag">Process</p><!-- tag in blue matching border -->
+      <h2 class="process__heading">Getting here is simple</h2>
+      <p class="process__subtitle">Three steps to arrive at your Scottish escape.</p>
+
+      <div class="process__steps">
+
+        <!-- Step 1: Choose your dates and book the villa -->
+        <!-- Image: assets/step1-booking.jpg (diary and phone) -->
+        <article class="process__step">
+          <img class="process__step-img" src="assets/step1-booking.jpg" alt="Diary and phone showing booking calendar" loading="lazy" />
+          <div class="process__step-overlay"></div><!-- dark gradient over photo -->
+          <div class="process__step-content"><!-- text pinned to bottom -->
+            <p class="process__step-number">One</p>
+            <h3 class="process__step-heading">Choose your dates and book the villa</h3>
+            <p class="process__step-subline">Pick your stay</p>
+            <a href="#learn-more" class="process__step-cta">Learn More →</a>
+          </div>
+        </article>
+
+        <!-- Step 2: Receive access details and arrival information -->
+        <!-- Image: assets/step2-phone.jpg (person with phone) -->
+        <article class="process__step">
+          <img class="process__step-img" src="assets/step2-phone.jpg" alt="Person holding phone receiving confirmation" loading="lazy" />
+          <div class="process__step-overlay"></div>
+          <div class="process__step-content">
+            <p class="process__step-number">Two</p>
+            <h3 class="process__step-heading">Receive access details and arrival information</h3>
+            <p class="process__step-subline">Get the details</p>
+            <a href="#learn-more" class="process__step-cta">Learn More →</a>
+          </div>
+        </article>
+
+        <!-- Step 3: Arrive and settle into your retreat -->
+        <!-- Image: assets/step3-living-room.jpg (warm living room) -->
+        <article class="process__step">
+          <img class="process__step-img" src="assets/step3-living-room.jpg" alt="Warm living room with sofa and lamp" loading="lazy" />
+          <div class="process__step-overlay"></div>
+          <div class="process__step-content">
+            <p class="process__step-number">Three</p>
+            <h3 class="process__step-heading">Arrive and settle into your retreat</h3>
+            <p class="process__step-subline">Make yourself at home</p>
+            <a href="#learn-more" class="process__step-cta">Learn More →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 5 · AMENITIES  [data-section="section-5-amenities"]
+       Background: brand blue #3366dd
+       4-col icon grid — each item has:
+         SVG icon (white stroke) · bold heading · optional body
+         · optional italic footnote · optional button
+       Col 1: Explore (btn--outline-white)
+       Col 2: Discover (btn--outline-white)
+       Col 3: body text only (no CTA)
+       Col 4: body text + italic accessibility note (no CTA)
+       Section footer: "Learn More →" as btn--text-arrow-white
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="amenities" id="amenities" data-section="section-5-amenities">
+    <div class="amenities__inner">
+      <p class="amenities__tag">Amenities</p>
+      <h2 class="amenities__heading">Everything you need is here</h2>
+      <p class="amenities__subtitle">The villa comes equipped with what matters most for a comfortable stay.</p>
+
+      <div class="amenities__grid">
+
+        <!-- Col 1: Kitchen, WiFi, washing machine, etc. + Explore button -->
+        <div>
+          <!-- Inline SVG: kitchen / grid window icon -->
+          <div class="amenities__item-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="9"/></svg>
+          </div>
+          <p class="amenities__item-heading">Kitchen, washing machine, WiFi, high chairs and travel cot included.</p>
+          <a href="#explore" class="btn btn--outline-white" style="margin-top:4px;">Explore</a>
+        </div>
+
+        <!-- Col 2: Hot tub, garden furniture, parking + Discover button -->
+        <div>
+          <!-- Inline SVG: star / outdoor amenity icon -->
+          <div class="amenities__item-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 3l1.5 3h3l-2.5 2 1 3L12 9.5 9 11l1-3L7.5 6h3z"/><path d="M5 20h14M8 20v-5h8v5"/></svg>
+          </div>
+          <p class="amenities__item-heading">Hot tub, garden furniture, and parking for four cars.</p>
+          <a href="#discover" class="btn btn--outline-white" style="margin-top:4px;">Discover</a>
+        </div>
+
+        <!-- Col 3: Newburgh nearby — body text only, no button -->
+        <div>
+          <!-- Inline SVG: location lock icon -->
+          <div class="amenities__item-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="13" rx="1"/><path d="M8 9V5a4 4 0 0 1 8 0v4"/></svg>
+          </div>
+          <p class="amenities__item-heading">Newburgh offers what you need nearby</p>
+          <p class="amenities__item-body">Shops, restaurants, and local attractions sit within easy reach of the villa.</p>
+        </div>
+
+        <!-- Col 4: Room to breathe — body text + accessibility note, no button -->
+        <div>
+          <!-- Inline SVG: briefcase / space icon -->
+          <div class="amenities__item-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <p class="amenities__item-heading">Room to Breathe</p>
+          <p class="amenities__item-body">The house stands ready for you with plenty of space to relax.</p>
+          <!-- Small italic accessibility disclaimer — garden steps / limited mobility -->
+          <p class="amenities__item-note">Please note that the property features garden steps that may be important for guests with limited mobility to consider.</p>
+        </div>
+
+      </div>
+
+      <!-- Section footer: borderless white-text link on blue bg -->
+      <a href="#learn-more" class="btn--text-arrow-white">Learn More →</a>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 6 · FAMILY  [data-section="section-6-family"]
+       Background: light blue #b8ccee
+       Layout: 2-col grid — photo LEFT / text RIGHT (reverse of S3)
+       Photo: assets/section6-living-room.jpg (bright room, French doors)
+       Stats: 2-col grid of large Playfair numbers:
+         4 = Parking spaces · 3 = Dogs welcome
+       Button: "Learn More →" (btn--text-arrow with forced dark colour)
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="family" id="family" data-section="section-6-family">
+    <div class="family__inner">
+
+      <!-- Left: living room photo -->
+      <!-- Image: assets/section6-living-room.jpg -->
+      <div>
+        <img class="family__image" src="assets/section6-living-room.jpg"
+          alt="Bright living room with French doors opening to garden" loading="lazy" />
+      </div>
+
+      <!-- Right: tag, heading, body, stats, CTA -->
+      <div>
+        <p class="family__tag">Family</p>
+        <h2 class="family__heading">Built for families and groups seeking peace</h2>
+        <p class="family__body">The villa gives you space to spread out and privacy to do as you please. The enclosed garden keeps children and dogs safe while you relax nearby. It is inclusive of a travel cot and a washing machine.</p>
+
+        <!-- 2-col stat numbers: 4 parking / 3 dogs -->
+        <div class="family__stats">
+          <div>
+            <p class="family__stat-value">4</p>
+            <p class="family__stat-label">Parking spaces included with the house</p>
+          </div>
+          <div>
+            <p class="family__stat-value">3</p>
+            <p class="family__stat-label">Dogs welcome in the secure garden</p>
+          </div>
+        </div>
+
+        <!-- btn--text-arrow forced dark via inline colour for light-blue bg context -->
+        <a href="#learn-more" class="btn btn--text-arrow" style="color:#1a1a1a;">Learn More →</a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 7 · ACTIVITIES  [data-section="section-7-activities"]
+       Background: white
+       Centred header (tag · heading · subtitle) then 3-col card grid.
+       Each card: rounded 4:3 photo · centred heading · centred body.
+       Photos: river-morning · golf · motorbike
+       Footer: centred outlined dark "Learn More →" button.
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="activities" id="activities" data-section="section-7-activities">
+    <div class="activities__inner">
+      <p class="activities__tag">Activities</p>
+      <h2 class="activities__heading">Adventure waits on your doorstep</h2>
+      <p class="activities__subtitle">The Tay valley offers everything from quiet pursuits to adrenaline-fueled days. Newburgh sits at the heart of it all.</p>
+
+      <div class="activities__grid">
+
+        <!-- Card 1: Quiet mornings by the River Tay (fishing) -->
+        <!-- Image: assets/activity-river-morning.jpg -->
+        <div>
+          <img class="activities__card-img" src="assets/activity-river-morning.jpg" alt="Sunrise view from bedroom with river beyond" loading="lazy" />
+          <h3 class="activities__card-heading">Quite Mornings by the River Tay</h3>
+          <p class="activities__card-body">Cast a fishing line in waters known for salmon and sea trout.</p>
+        </div>
+
+        <!-- Card 2: Golf courses nearby -->
+        <!-- Image: assets/activity-golf.jpg -->
+        <div>
+          <img class="activities__card-img" src="assets/activity-golf.jpg" alt="Golf course with open countryside and water" loading="lazy" />
+          <h3 class="activities__card-heading">Golf courses nearby</h3>
+          <p class="activities__card-body">Several courses sit within easy reach of the villa.</p>
+        </div>
+
+        <!-- Card 3: Motor racing and skydiving -->
+        <!-- Image: assets/activity-motorbike.jpg -->
+        <div>
+          <img class="activities__card-img" src="assets/activity-motorbike.jpg" alt="Motorbike parked in green landscape" loading="lazy" />
+          <h3 class="activities__card-heading">Motor racing and skydiving</h3>
+          <p class="activities__card-body">For those who want their thrills served fast.</p>
+        </div>
+
+      </div>
+
+      <!-- Section footer: centred outlined-dark button -->
+      <div class="activities__footer">
+        <a href="#learn-more" class="btn btn--outline-dark">Learn More →</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 8 · HOSTING AND GATHERINGS  [data-section="section-8-hosting"]
+       Background: brand blue #3366dd
+       Zone A (.hosting__header): centred tag · heading · subtitle ·
+         Organize (btn--outline-white) + Learn More (btn--text-arrow-white)
+       Zone B (.hosting__split): 2-col split:
+         LEFT  yoga group photo (assets/section8-yoga.jpg)
+         RIGHT 3 static accordion items (Yoga retreats · Workshops ·
+               Cultural events) separated by white semi-transparent rules.
+       Accordion items are always visible (no JS needed here).
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="hosting" id="hosting" data-section="section-8-hosting">
+
+    <!-- Zone A: centred header + CTA buttons -->
+    <div class="hosting__header">
+      <p class="hosting__tag">Hosting and Gatherings</p>
+      <h2 class="hosting__heading">Host your retreat or<br>workshop here</h2>
+      <p class="hosting__subtitle">The villa welcomes yoga retreats, lessons, and workshops. Organize your own gathering or join one already planned.</p>
+      <div class="hosting__ctas">
+        <!-- Organize = outlined white button on blue bg -->
+        <a href="#organize"   class="btn btn--outline-white">Organize</a>
+        <!-- Learn More = borderless white text link on blue bg -->
+        <a href="#learn-more" class="btn--text-arrow-white">Learn More →</a>
+      </div>
+    </div>
+
+    <!-- Zone B: split — photo left, accordion list right -->
+    <div class="hosting__split">
+      <!-- Left: yoga photo -->
+      <!-- Image: assets/section8-yoga.jpg -->
+      <div>
+        <img class="hosting__image" src="assets/section8-yoga.jpg"
+          alt="Group of people doing yoga outdoors at sunset" loading="lazy" />
+      </div>
+      <!-- Right: three always-visible accordion items -->
+      <div>
+        <!-- Item 1: Yoga retreats -->
+        <div class="hosting__accordion-item">
+          <h3 class="hosting__accordion-heading">Yoga retreats</h3>
+          <p class="hosting__accordion-body">Find peace in the quiet of Fife. The garden and river views create a perfect setting for practice and reflection.</p>
+        </div>
+        <!-- Item 2: Workshops -->
+        <div class="hosting__accordion-item">
+          <h3 class="hosting__accordion-heading">Workshops</h3>
+          <p class="hosting__accordion-body">Host a gathering focused on craft, learning, or skill. The space is yours to shape as you need.</p>
+        </div>
+        <!-- Item 3: Cultural events -->
+        <div class="hosting__accordion-item">
+          <h3 class="hosting__accordion-heading">Cultural events</h3>
+          <p class="hosting__accordion-body">Music, art, and local traditions find a home here. Check available dates and join or create something meaningful.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 9 · ESCAPE  [data-section="section-9-escape"]
+       Background: white
+       Centred header (tag · heading · subtitle · CTA row)
+       then 2-col split — window photo LEFT / divider list RIGHT.
+       Divider list: 3 items each with heading + body separated by
+       thin horizontal rules (border-top on first, border-bottom each).
+       Photo: assets/section9-window.jpg (windowsill plant, countryside)
+       Buttons: Explore (btn--outline-dark) · Learn More (btn--text-arrow)
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="escape" id="escape" data-section="section-9-escape">
+
+    <!-- Centred header -->
+    <div class="escape__header">
+      <p class="escape__tag">Escape</p>
+      <h2 class="escape__heading">Leave the city behind and breathe</h2>
+      <p class="escape__subtitle">The villa sits quiet on the Tay, far enough from noise to matter. Here you find what the city takes from you—time, space, and the kind of silence that lets you think.</p>
+      <div class="escape__ctas">
+        <a href="#explore"    class="btn btn--outline-dark">Explore</a>
+        <a href="#learn-more" class="btn btn--text-arrow">Learn More →</a>
+      </div>
+    </div>
+
+    <!-- 2-col split: photo + divider list -->
+    <div class="escape__split">
+      <!-- Left: window/plant photo -->
+      <!-- Image: assets/section9-window.jpg -->
+      <div>
+        <img class="escape__image" src="assets/section9-window.jpg"
+          alt="Window with plant overlooking countryside rooftops" loading="lazy" />
+      </div>
+      <!-- Right: three divider list items -->
+      <div>
+        <!-- Item 1: Quiet mornings -->
+        <div class="escape__list-item">
+          <h3 class="escape__list-heading">Quiet mornings by the river</h3>
+          <p class="escape__list-body">The fenced garden keeps children and dogs safe while you watch from the patio. Four parking spaces mean no fighting for room. This is what space feels like.</p>
+        </div>
+        <!-- Item 2: Room to breathe -->
+        <div class="escape__list-item">
+          <h3 class="escape__list-heading">Room to move and breathe</h3>
+          <p class="escape__list-body">River views from every angle. Gardens that stretch out. The kind of landscape that reminds you why you came north in the first place.</p>
+        </div>
+        <!-- Item 3: Lindores Abbey proximity -->
+        <div class="escape__list-item">
+          <h3 class="escape__list-heading">"Lindores Abbey" within walking distance</h3>
+          <p class="escape__list-body">The ruins overlook the same waters where Scottish whisky began. Walk there and feel the weight of centuries. Newburgh holds stories worth knowing.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 10 · DETAILS  [data-section="section-10-details"]
+       Background: brand blue #3366dd
+       Left-aligned tag · heading · subtitle (max-width 480px).
+       3-col grid of outlined stat boxes (white 35% opacity border):
+         4  — Parking spaces / Room for your cars and guests
+         3  — Dogs allowed / Well-behaved companions welcome
+         12 — Garden steps / Leading down to lower levels
+       Footer: single "Learn More →" (btn--outline-white)
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="details" id="details" data-section="section-10-details">
+    <div class="details__inner">
+      <p class="details__tag">Details</p>
+      <h2 class="details__heading">What the villa holds</h2>
+      <p class="details__subtitle">The numbers tell part of the story. Four parking spaces. Three dogs welcome. A house built to fit groups and families who want room to move.</p>
+
+      <!-- 3 outlined stat boxes in a row -->
+      <div class="details__stats">
+        <!-- Stat 1: 4 parking spaces -->
+        <div class="details__stat-box">
+          <p class="details__stat-value">4</p>
+          <p class="details__stat-label">Parking spaces</p>
+          <p class="details__stat-desc">Room for your cars and guests</p>
+        </div>
+        <!-- Stat 2: 3 dogs allowed -->
+        <div class="details__stat-box">
+          <p class="details__stat-value">3</p>
+          <p class="details__stat-label">Dogs allowed</p>
+          <p class="details__stat-desc">Well-behaved companions welcome here</p>
+        </div>
+        <!-- Stat 3: 12 garden steps (accessibility note) -->
+        <div class="details__stat-box">
+          <p class="details__stat-value">12</p>
+          <p class="details__stat-label">Garden steps</p>
+          <p class="details__stat-desc">Leading down to lower levels</p>
+        </div>
+      </div>
+
+      <!-- Outlined white button on blue background -->
+      <a href="#learn-more" class="btn btn--outline-white">Learn More →</a>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 11 · PLACE / NEWBURGH  [data-section="section-11-place"]
+       Background: light blue #b8ccee
+       Large display heading "Newburgh" + introductory subtitle.
+       2-col split:
+         LEFT  2 stacked location entries (Newburgh · Lindores Abbey)
+               each with: heading · address text · bold text link
+         RIGHT Countryside photo (trees + River Tay)
+       Photo: assets/section11-newburgh.jpg
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="place" id="place" data-section="section-11-place">
+    <div class="place__inner">
+      <p class="place__tag">Place</p>
+      <!-- Very large display heading — biggest text on light-blue sections -->
+      <h2 class="place__heading">Newburgh</h2>
+      <p class="place__subtitle">A town on the Firth of Tay in north Fife, where the river runs wide and history runs deep.</p>
+
+      <!-- 2-col split: locations left, photo right -->
+      <div class="place__split">
+        <!-- Left: stacked location entries -->
+        <div class="place__locations">
+          <!-- Entry 1: Newburgh town -->
+          <div>
+            <h3 class="place__location-heading">Newburgh</h3>
+            <p class="place__location-address">Firth of Tay, north Fife, Scotland</p>
+            <a href="#explore-newburgh" class="place__location-link">Explore Newburgh</a>
+          </div>
+          <!-- Entry 2: Lindores Abbey -->
+          <div>
+            <h3 class="place__location-heading">Lindores Abbey</h3>
+            <p class="place__location-address">East of town, overlooking salmon waters</p>
+            <a href="#visit-abbey" class="place__location-link">Visit Abbey</a>
+          </div>
+        </div>
+        <!-- Right: countryside photo -->
+        <!-- Image: assets/section11-newburgh.jpg -->
+        <div>
+          <img class="place__image" src="assets/section11-newburgh.jpg"
+            alt="Newburgh countryside with trees and River Tay" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 12 · FAQ  [data-section="section-12-faq"]
+       Background: white — narrow centred column (max 620px).
+       5 accordion items. Toggled by inline onclick:
+         this.closest('.faq__item').classList.toggle('is-open')
+       CSS shows/hides .faq__answer and rotates the chevron.
+       First item has class="faq__item is-open" — starts expanded.
+       Below accordion: "Still have questions?" + btn--primary-blue.
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="faq" id="faq" data-section="section-12-faq">
+    <div class="faq__inner">
+      <h2 class="faq__heading">Questions</h2>
+      <p class="faq__subtitle">What you need to know before you arrive at Scottish Villa Retreat.</p>
+
+      <!-- Item 1: starts OPEN — class includes "is-open" -->
+      <div class="faq__item is-open">
+        <div class="faq__question" onclick="this.closest('.faq__item').classList.toggle('is-open')">
+          Can I bring my dogs?
+          <!-- Chevron rotates 180° via CSS when .is-open is present -->
+          <span class="faq__chevron"><svg viewBox="0 0 12 12" stroke-width="1.8"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </div>
+        <p class="faq__answer">Yes. Up to three well-behaved dogs stay free. The fenced garden keeps them safe and gives them room to run. It's one of the best features of the place.</p>
+      </div>
+
+      <!-- Item 2: starts CLOSED -->
+      <div class="faq__item">
+        <div class="faq__question" onclick="this.closest('.faq__item').classList.toggle('is-open')">
+          What's included in the stay?
+          <span class="faq__chevron"><svg viewBox="0 0 12 12" stroke-width="1.8"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </div>
+        <p class="faq__answer">WiFi, heating, bed linen, towels, a fully equipped kitchen, washing machine, high chairs, travel cot, hot tub, garden furniture, and four parking spaces — all included in the rate.</p>
+      </div>
+
+      <!-- Item 3: starts CLOSED -->
+      <div class="faq__item">
+        <div class="faq__question" onclick="this.closest('.faq__item').classList.toggle('is-open')">
+          How many cars can park here?
+          <span class="faq__chevron"><svg viewBox="0 0 12 12" stroke-width="1.8"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </div>
+        <p class="faq__answer">There are four dedicated parking spaces on the property. No on-street parking needed.</p>
+      </div>
+
+      <!-- Item 4: starts CLOSED -->
+      <div class="faq__item">
+        <div class="faq__question" onclick="this.closest('.faq__item').classList.toggle('is-open')">
+          Is smoking allowed?
+          <span class="faq__chevron"><svg viewBox="0 0 12 12" stroke-width="1.8"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </div>
+        <p class="faq__answer">Smoking is not permitted inside the property. Guests are welcome to smoke outside in designated areas of the garden.</p>
+      </div>
+
+      <!-- Item 5: starts CLOSED -->
+      <div class="faq__item">
+        <div class="faq__question" onclick="this.closest('.faq__item').classList.toggle('is-open')">
+          Can I host an event here?
+          <span class="faq__chevron"><svg viewBox="0 0 12 12" stroke-width="1.8"><polyline points="2,4 6,8 10,4"/></svg></span>
+        </div>
+        <p class="faq__answer">Yes — the villa welcomes yoga retreats, workshops, cultural gatherings, and small group events. Get in touch to discuss your requirements and available dates.</p>
+      </div>
+
+      <!-- "Still have questions?" callout below the accordion list -->
+      <div class="faq__still">
+        <h3 class="faq__still-heading">Still have questions?</h3>
+        <p class="faq__still-body">Reach out and we'll help you plan your stay.</p>
+        <!-- Primary filled-blue conversion button -->
+        <a href="#contact" class="btn btn--primary-blue">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 13 · CTA ESCAPE  [data-section="section-13-cta"]
+       Background: light blue #b8ccee — fully centred layout.
+       Heading: "Your Scottish escape starts now"
+       Buttons:
+         Book    → btn--primary-blue (filled blue, primary conversion)
+         Inquire → btn--outline-dark (transparent dark border)
+       Wide 16:9 bedroom photo below the buttons.
+       Photo: assets/section13-bedroom.jpg (master bedroom with lamps)
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="cta-escape" id="cta-escape" data-section="section-13-cta">
+    <div class="cta-escape__inner">
+      <h2 class="cta-escape__heading">Your Scottish escape starts now</h2>
+      <p class="cta-escape__subtitle">Pick your dates and book the villa. Or get in touch about hosting your retreat.</p>
+
+      <!-- CTA buttons: primary book + secondary inquire -->
+      <div class="cta-escape__ctas">
+        <a href="#book"    class="btn btn--primary-blue">Book</a>
+        <a href="#inquire" class="btn btn--outline-dark">Inquire</a>
+      </div>
+
+      <!-- Wide bedroom image below the buttons -->
+      <!-- Image: assets/section13-bedroom.jpg -->
+      <img class="cta-escape__image" src="assets/section13-bedroom.jpg"
+        alt="Master bedroom with two lamps and folded towels on bed" loading="lazy" />
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 14 · CONTACT  [data-section="section-14-contact"]
+       Background: brand blue #3366dd
+       2-col split:
+         LEFT  tag "Connect" · heading · subtitle · 3 contact items
+               (Email · Phone · Location with Get Directions button)
+         RIGHT Embedded Google Maps <iframe>
+       Contact items use inline SVG icons (white stroke).
+       Get Directions uses btn--outline-white btn--sm (small white outlined).
+       ACTION: replace iframe src with your real Google Maps embed URL
+               from maps.google.com → Share → Embed a map.
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="contact" id="contact" data-section="section-14-contact">
+    <div class="contact__inner">
+
+      <!-- Left: contact details column -->
+      <div>
+        <p class="contact__tag">Connect</p>
+        <h2 class="contact__heading">Get in touch</h2>
+        <p class="contact__subtitle">Questions about booking or hosting an event? We're here to help.</p>
+
+        <div class="contact__items">
+
+          <!-- Contact item: Email -->
+          <div>
+            <!-- Inline SVG: envelope icon -->
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </div>
+            <p class="contact__item-label">Email</p>
+            <p class="contact__item-sub">Send us a message</p>
+            <a href="mailto:info@scottishvillaretreat.com" class="contact__item-link">info@scottishvillaretreat.com</a>
+          </div>
+
+          <!-- Contact item: Phone -->
+          <div>
+            <!-- Inline SVG: phone handset icon -->
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <p class="contact__item-label">Phone</p>
+            <p class="contact__item-sub">Call us directly</p>
+            <a href="tel:+441337840000" class="contact__item-link">+44 (0) 1337 840000</a>
+          </div>
+
+          <!-- Contact item: Location + Get Directions button -->
+          <div>
+            <!-- Inline SVG: map pin icon -->
+            <div class="contact__item-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <p class="contact__item-label">Location</p>
+            <p class="contact__item-sub">Newburgh, Fife, Scotland</p>
+            <!-- btn--outline-white btn--sm = small white-outlined button on blue bg -->
+            <a href="https://maps.google.com/?q=Newburgh,Fife,Scotland" target="_blank"
+               class="btn btn--outline-white btn--sm" style="margin-top:10px;">Get Directions →</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right: Google Maps embed
+           ACTION: Replace src with your real embed URL from Google Maps
+           (maps.google.com → Share → Embed a map → copy iframe src) -->
+      <div class="contact__map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d17764.64!2d-3.2442!3d56.3566!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4887c0c0c0c0c0c0%3A0x0!2sNewburgh%2C+Fife!5e0!3m2!1sen!2suk!4v1000000000000"
+          width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" title="Map of Newburgh, Fife">
+        </iframe>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       SECTION 15 · NEWSLETTER  [data-section="section-15-newsletter"]
+       Background: white — centred column (max 640px).
+       Two-line large serif heading + short subtitle.
+       Inline email form: input + submit button share a single border.
+         Input  → no right border, left-only radius
+         Button → no left radius, right-only radius
+       On mobile (≤768px) the form stacks vertically — border radius
+       adjusts (top/bottom instead of left/right).
+       Small disclaimer text below the form.
+       ACTION: wire the form submit to your email marketing provider
+               (Mailchimp, ConvertKit, etc.).
+  ══════════════════════════════════════════════════════════════════ -->
+  <section class="newsletter" id="newsletter" data-section="section-15-newsletter">
+    <div class="newsletter__inner">
+      <h2 class="newsletter__heading">Stay in the loop with updates<br>Never miss what's coming</h2>
+      <p class="newsletter__subtitle">Get news about special offers, upcoming retreats, and cultural events at the villa.</p>
+
+      <!-- Joined input + button — no gap, shared border edge -->
+      <div class="newsletter__form">
+        <input class="newsletter__input" type="email" placeholder="Enter your email" />
+        <!-- Submit: blue fill, right-only border-radius to complete the joined look -->
+        <button class="newsletter__submit">Sign up</button>
+      </div>
+
+      <!-- Privacy disclaimer below form -->
+      <p class="newsletter__note">By signing up you agree to our terms and privacy policy.</p>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FOOTER  [data-section="footer"]
+       Background: brand blue #3366dd
+       Row 1 (.footer__main): logo · 5 nav links · 5 social icons
+       Row 2 (.footer__bottom): copyright left · 3 legal links right
+       Rows separated by a semi-transparent white border-top.
+       Social icons: Facebook · Instagram · X · LinkedIn · YouTube
+       (fill-based SVGs — no stroke).
+       ACTION: replace all # hrefs with real URLs.
+  ══════════════════════════════════════════════════════════════════ -->
+  <footer class="footer" data-section="footer">
+
+    <!-- Row 1: logo / nav links / social icons -->
+    <div class="footer__main">
+
+      <!-- Logo: same circular icon + stacked name as nav, lighter colours -->
+      <a class="footer__logo" href="/">
+        <div class="footer__logo-icon">
+          <!-- Replace with real logo SVG or <img> -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8 2 4 6 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4-4-8-8-8zm0 10.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 7.5 12 7.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </div>
+        <div class="footer__logo-name">
+          <span>Furze</span>
+          <span>Farmhouse</span>
+        </div>
+      </a>
+
+      <!-- Centre: 5 footer navigation links -->
+      <nav class="footer__nav">
+        <a href="#explore-villa">Explore villa</a>
+        <a href="#services">View services</a>
+        <a href="#activities">Activities nearby</a>
+        <a href="#grounds">About grounds</a>
+        <a href="#local-area">Local area</a>
+      </nav>
+
+      <!-- Right: 5 social icon links (fill SVGs, no stroke) -->
+      <div class="footer__social">
+        <!-- Facebook — ACTION: replace # with real profile URL -->
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <!-- Instagram — ACTION: replace # with real profile URL -->
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <!-- X (formerly Twitter) — ACTION: replace # -->
+        <a href="#" aria-label="X">
+          <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg>
+        </a>
+        <!-- LinkedIn — ACTION: replace # -->
+        <a href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <!-- YouTube — ACTION: replace # -->
+        <a href="#" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Row 2: copyright + legal links, separated by white border-top -->
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Scottish Villa Retreat. All rights reserved.</p>
+      <!-- Legal links — ACTION: replace # hrefs with real policy page URLs -->
+      <nav class="footer__legal" style="display:flex;gap:20px;">
+        <a href="#privacy">Privacy policy</a>
+        <a href="#terms">Terms and conditions</a>
+        <a href="#cookies">Cookie preferences</a>
+      </nav>
+    </div>
+
+  </footer>
+
+</body>
+</html>

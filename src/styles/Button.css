@@ -1,0 +1,128 @@
+/* ══════════════════════════════════════════════════════════════
+   BUTTON SYSTEM — all modifiers from content.json
+   ══════════════════════════════════════════════════════════════ */
+
+/* Base .btn — shared structure across all button variants */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: 2px solid;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: all 0.18s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* MODIFIER 1: Primary Blue — filled blue, main conversion action */
+.btn--primary-blue {
+  background: #3366dd;
+  color: #ffffff;
+  border-color: #3366dd;
+}
+
+.btn--primary-blue:hover {
+  background: #2a55c2;
+  border-color: #2a55c2;
+}
+
+/* MODIFIER 2: Outline Dark — transparent bg, dark border */
+.btn--outline-dark {
+  background: transparent;
+  color: #1a1a1a;
+  border-color: #1a1a1a;
+}
+
+.btn--outline-dark:hover {
+  background: rgba(26, 26, 26, 0.08);
+}
+
+/* MODIFIER 3: Outline White — transparent bg, white border (on blue bgs) */
+.btn--outline-white {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.btn--outline-white:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* MODIFIER 4: Text + Arrow Dark — no box on light backgrounds */
+.btn--text-arrow {
+  background: transparent;
+  color: #555555;
+  border: none;
+  padding: 10px 0;
+}
+
+.btn--text-arrow::after {
+  content: ' →';
+}
+
+.btn--text-arrow:hover {
+  color: #1a1a1a;
+}
+
+/* MODIFIER 5: Text + Arrow White — no box on blue backgrounds */
+.btn--text-arrow-white {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  border: none;
+  padding: 10px 0;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.btn--text-arrow-white::after {
+  content: ' →';
+}
+
+.btn--text-arrow-white:hover {
+  color: #ffffff;
+}
+
+/* NAV BOOK — filled black, nav bar only (not part of .btn system) */
+.nav-book {
+  background: #1a1a1a;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 9px 22px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.01em;
+  transition: opacity 0.18s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-book:hover {
+  opacity: 0.82;
+}
+
+/* SIZE MODIFIER — small variant */
+.btn--sm {
+  padding: 7px 16px;
+  font-size: 12.5px;
+}
