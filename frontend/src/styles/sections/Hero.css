@@ -1,0 +1,108 @@
+/* ──────────────────────────────────────────────────────────────
+   SECTION 1 · HERO
+   Full-viewport-height background image with overlay and centered content
+   ─────────────────────────────────────────────────────────────── */
+
+.hero {
+  
+  margin-top: 56px;
+  width: 100% !important;
+  height: calc(100vh - 56px);
+  min-height: 520px;
+  overflow: hidden;
+}
+
+/* Green gradient fallback while image loads */
+.hero__image-fallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #b0c4b1 0%, #7a9e7e 40%, #4a6741 100%);
+}
+
+/* Hero background image */
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  filter: brightness(0.72);
+}
+
+/* Dark overlay for text legibility */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.35) 60%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+}
+
+/* Centered content container */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  padding-top: 60px;
+}
+
+/* Hero heading */
+.hero__heading {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #ffffff;
+  max-width: 620px;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+/* Hero body copy */
+.hero__body {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 480px;
+  margin-bottom: 30px;
+  margin: 0 auto 30px;
+}
+
+/* CTA buttons container */
+.hero__ctas {
+  display: flex;
+  gap: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .hero {
+    height: calc(100vh - 56px);
+    min-height: 400px;
+  }
+
+  .hero__content {
+    padding: 0 16px;
+  }
+
+  .hero__ctas {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__ctas a,
+  .hero__ctas button {
+    width: 100%;
+  }
+}

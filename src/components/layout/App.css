@@ -1,0 +1,16 @@
+/* APP-LEVEL STYLES
+   Actions: Ensures the main content area has proper spacing 
+   so it doesn't hide behind the fixed navbar.
+*/
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  /* 86px is the height of your fixed navbar */
+  margin-top: 86px; 
+  flex-grow: 1;
+}

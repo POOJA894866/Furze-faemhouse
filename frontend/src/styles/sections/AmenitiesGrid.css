@@ -1,0 +1,155 @@
+/* ──────────────────────────────────────────────────────────────
+   SECTION 5 · AMENITIES GRID
+   Blue bg (#3366dd), 4-column icon grid
+   ─────────────────────────────────────────────────────────────── */
+
+.amenities-grid {
+  background: #3366dd;
+  color: #ffffff;
+  padding: 80px 32px;
+}
+
+.amenities-grid__header {
+  text-align: center;
+  max-width: 740px;
+  margin: 0 auto 60px;
+}
+
+.amenities-grid__tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: 3px;
+  margin-bottom: 16px;
+}
+
+.amenities-grid__heading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.amenities-grid__subtitle {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* 4-column grid */
+.amenities-grid__items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto 60px;
+}
+
+/* Individual amenity item */
+.amenity-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.amenity-item__icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto;
+}
+
+.amenity-item__icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: #ffffff;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.amenity-item__heading {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+  margin: 0;
+}
+
+.amenity-item__body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+}
+
+.amenity-item__note {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+  margin: 0;
+}
+
+.amenity-item .btn {
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Footer CTA */
+.amenities-grid__footer {
+  text-align: center;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.amenities-grid__footer a {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.82);
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.amenities-grid__footer a:hover {
+  color: #ffffff;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .amenities-grid__items {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .amenities-grid {
+    padding: 60px 16px;
+  }
+
+  .amenities-grid__items {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+
+  .amenity-item {
+    text-align: left;
+  }
+
+  .amenity-item__icon {
+    margin: 0;
+  }
+}
