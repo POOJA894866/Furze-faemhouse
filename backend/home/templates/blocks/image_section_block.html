@@ -1,0 +1,11 @@
+<section class="image-section image-section--{{ self.alignment }}">
+  {% if self.heading %}
+    <h2>{{ self.heading }}</h2>
+  {% endif %}
+  <div class="image-section__image">
+    {% image self.image original %}
+  </div>
+  {% if self.caption %}
+    <p class="image-section__caption">{{ self.caption }}</p>
+  {% endif %}
+</section>

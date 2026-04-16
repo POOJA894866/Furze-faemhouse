@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import useHomePageData from '../../hooks/useHomePageData';
 import contentData from '../../data/content.json';
 
 // Section components
@@ -17,10 +18,12 @@ import Newsletter from '../sections/Newsletter';
 
 /**
  * HomePage Component
- * Renders all sections from content.json in order
+ * Fetches content from Wagtail backend API and renders all sections in order
  * Maps section types to their corresponding React components
  */
 const HomePage = () => {
+  const { data, loading, error } = useHomePageData();
+
   // Map section types to components
   const sectionComponents = useMemo(() => ({
     'hero': Hero,
@@ -37,13 +40,26 @@ const HomePage = () => {
     'newsletter': Newsletter,
   }), []);
 
-  if (!contentData || !contentData.sections) {
+  // Show loading state
+  if (loading) {
+    return <main className="loading"><div>Loading page content...</div></main>;
+  }
+
+  // Show error state but still render with fallback
+  if (error) {
+    console.warn('Failed to load from API, using fallback content:', error);
+  }
+
+  // Use fetched data or fall back to local content
+  const pageData = data || contentData;
+
+  if (!pageData || !pageData.sections) {
     return <div>Error: Unable to load page content</div>;
   }
 
   return (
     <main>
-      {contentData.sections.map((section, idx) => {
+      {pageData.sections.map((section, idx) => {
         const SectionComponent = sectionComponents[section.type];
 
         if (!SectionComponent) {

@@ -1,0 +1,20 @@
+<section class="rolling-gallery rolling-gallery--{{ self.alignment }}">
+  {% if self.heading %}
+    <h2>{{ self.heading }}</h2>
+  {% endif %}
+  {% if self.subtitle %}
+    <p class="rolling-gallery__subtitle">{{ self.subtitle }}</p>
+  {% endif %}
+
+  <div class="rolling-gallery__rows">
+    {% for row in self.rows %}
+      <div class="rolling-gallery__row">
+        {% for image in row.images %}
+          <div class="rolling-gallery__item">
+            {% image image fill-400x300 %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
