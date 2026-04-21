@@ -13,18 +13,18 @@
 }
 
 .split-feature--light-blue {
-  background: #b8ccee;
+  background: #e6f0ff;
 }
 
 .split-feature--blue {
-  background: #3366dd;
+  background: #1a3d99;
   color: #ffffff;
 }
 
 .split-feature__container {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: 80px;
   align-items: center;
   max-width: 1400px;
   margin: 0 auto;
@@ -34,33 +34,25 @@
 .split-feature__text {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .split-feature__tag {
   display: inline-block;
   font-family: var(--font-body);
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   width: fit-content;
+  padding: 4px 12px;
+  border-radius: 4px;
 }
 
 .split-feature--white .split-feature__tag,
 .split-feature--light-blue .split-feature__tag {
   color: #1a1a1a;
-  background: rgba(26, 26, 26, 0.08);
-}
-
-.split-feature--blue .split-feature__tag {
-  color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.split-feature__tag {
-  padding: 4px 10px;
-  border-radius: 3px;
+  background: rgba(26, 26, 26, 0.05);
 }
 
 .split-feature__heading {

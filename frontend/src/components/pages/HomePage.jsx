@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import contentData from '../../data/content.json';
+import { useHomePageData } from '../../hooks/useHomePageData';
 
 // Section components
 import Hero from '../sections/Hero';
@@ -16,43 +16,67 @@ import ContactSplit from '../sections/ContactSplit';
 import Newsletter from '../sections/Newsletter';
 
 /**
- * HomePage Component
- * Renders all sections from content.json in order
- * Maps section types to their corresponding React components
+ * Map the section `type` field returned by the API (or content.json)
+ * to the corresponding React component.
+ */
+const SECTION_COMPONENTS = {
+  'hero': Hero,
+  'feature-list': FeatureList,
+  'split-feature-bg': SplitFeature,   // retreat (imagePosition=right) & family (imagePosition=left)
+  'steps-grid': StepsGrid,
+  'amenities-grid': AmenitiesGrid,
+  'cards-grid': CardsGrid,
+  'hosting-split': HostingSplit,
+  'escape-split': SplitFeature,        // reuses SplitFeature with listItems
+  'stats-grid': StatsList,
+  'place-split': SplitFeature,         // reuses SplitFeature with locations
+  'faq-accordion': FaqAccordion,
+  'cta-hero': CtaHero,
+  'contact-split': ContactSplit,
+  'newsletter': Newsletter,
+};
+
+/**
+ * HomePage
+ *
+ * Fetches content from the Wagtail API (with automatic fallback to
+ * the local content.json if the API is unreachable) then renders
+ * each section using its corresponding component.
  */
 const HomePage = () => {
-  // Map section types to components
-  const sectionComponents = useMemo(() => ({
-    'hero': Hero,
-    'feature-list': FeatureList,
-    'split-feature-bg': SplitFeature,
-    'steps-grid': StepsGrid,
-    'amenities-grid': AmenitiesGrid,
-    'cards-grid': CardsGrid,
-    'hosting-split': HostingSplit,
-    'stats-grid': StatsList,
-    'faq-accordion': FaqAccordion,
-    'cta-hero': CtaHero,
-    'contact-split': ContactSplit,
-    'newsletter': Newsletter,
-  }), []);
+  const { data, loading, error } = useHomePageData();
 
-  if (!contentData || !contentData.sections) {
-    return <div>Error: Unable to load page content</div>;
+  if (loading) {
+    return (
+      <main className="homepage-loading">
+        <div className="homepage-loading__spinner" aria-label="Loading content…" />
+      </main>
+    );
+  }
+
+  if (error || !data || !data.sections) {
+    return (
+      <main className="homepage-error">
+        <p>Unable to load page content. Please try again later.</p>
+      </main>
+    );
   }
 
   return (
     <main>
-      {contentData.sections.map((section, idx) => {
-        const SectionComponent = sectionComponents[section.type];
+      {data.sections.map((section, idx) => {
+        const SectionComponent = SECTION_COMPONENTS[section.type];
 
         if (!SectionComponent) {
-          console.warn(`Unknown section type: ${section.type}`);
+          console.warn(`[HomePage] Unknown section type: "${section.type}"`);
           return null;
         }
 
         return (
-          <SectionComponent key={`${section.id}-${idx}`} data={section} />
+          <SectionComponent
+            key={section.id || `section-${idx}`}
+            data={section}
+          />
         );
       })}
     </main>

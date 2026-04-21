@@ -1,4 +1,4 @@
 Django>=6,<6.1
-wagtail==7.3rc1
+wagtail==7.3.1
 djangorestframework
 django-cors-headers

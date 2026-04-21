@@ -5,30 +5,58 @@ from wagtail import blocks
 from wagtail.images.blocks import ImageChooserBlock
 from wagtail.admin.panels import FieldPanel
 
-# Custom blocks for each section type
+
+# ─────────────────────────────────────────────────────────────────
+# REUSABLE MINI-BLOCKS
+# ─────────────────────────────────────────────────────────────────
+
+class CtaBlock(blocks.StructBlock):
+    """A single call-to-action button (label + href + style)."""
+    label = blocks.CharBlock(max_length=100)
+    href = blocks.CharBlock(max_length=255, default="#")
+    style = blocks.ChoiceBlock(
+        choices=[
+            ("primary", "Primary (nav)"),
+            ("primary-blue", "Primary Blue"),
+            ("outline-dark", "Outline Dark"),
+            ("outline-white", "Outline White"),
+            ("text-arrow", "Text Arrow"),
+            ("text-arrow-white", "Text Arrow White"),
+            ("text-arrow-dark", "Text Arrow Dark"),
+        ],
+        default="outline-dark",
+    )
+
+    class Meta:
+        icon = "link"
+        label = "CTA Button"
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 1 · HERO
+# ─────────────────────────────────────────────────────────────────
 
 class HeroBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=200)
-    subtitle = blocks.TextBlock()
-    image = ImageChooserBlock()
-    primary_cta_text = blocks.CharBlock(max_length=100, required=False)
-    primary_cta_url = blocks.URLBlock(required=False)
-    secondary_cta_text = blocks.CharBlock(max_length=100, required=False)
-    secondary_cta_url = blocks.URLBlock(required=False)
+    body = blocks.TextBlock()
+    image = ImageChooserBlock(required=False)
+    ctas = blocks.ListBlock(CtaBlock(), min_num=0, label="CTA Buttons")
 
     class Meta:
-        template = "blocks/hero_block.html"
         icon = "image"
-        label = "Hero Section"
+        label = "Section 1 – Hero"
 
 
-class FeatureRowBlock(blocks.StructBlock):
+# ─────────────────────────────────────────────────────────────────
+# SECTION 2 · FEATURE LIST
+# ─────────────────────────────────────────────────────────────────
+
+class FeatureItemBlock(blocks.StructBlock):
     tag = blocks.CharBlock(max_length=50, required=False)
     heading = blocks.CharBlock(max_length=200)
     body = blocks.TextBlock()
-    image = ImageChooserBlock()
-    cta_text = blocks.CharBlock(max_length=100, required=False)
-    cta_url = blocks.URLBlock(required=False)
+    image = ImageChooserBlock(required=False)
+    ctas = blocks.ListBlock(CtaBlock(), min_num=0, label="CTA Buttons")
 
     class Meta:
         icon = "doc-full"
@@ -36,42 +64,61 @@ class FeatureRowBlock(blocks.StructBlock):
 
 
 class FeatureListBlock(blocks.StructBlock):
-    rows = blocks.ListBlock(FeatureRowBlock())
+    items = blocks.ListBlock(FeatureItemBlock(), min_num=1, label="Feature Rows")
 
     class Meta:
-        template = "blocks/feature_list_block.html"
         icon = "list-ul"
-        label = "Feature List"
+        label = "Section 2 – Feature List"
 
 
-class SplitFeatureBlock(blocks.StructBlock):
-    section_type = blocks.ChoiceBlock(choices=[
-        ("retreat", "Retreat"),
-        ("family", "Family"),
-        ("escape", "Escape"),
-        ("place", "Place"),
-    ])
+# ─────────────────────────────────────────────────────────────────
+# SECTION 3 · RETREAT  (split-feature-bg, light-blue, text-left)
+# ─────────────────────────────────────────────────────────────────
+
+class SubFeatureBlock(blocks.StructBlock):
+    icon = blocks.ChoiceBlock(
+        choices=[
+            ("hot-tub", "Hot Tub"),
+            ("garden", "Garden"),
+            ("kitchen", "Kitchen"),
+            ("outdoor", "Outdoor"),
+            ("location", "Location"),
+            ("room", "Room"),
+        ],
+        required=False,
+    )
+    label = blocks.CharBlock(max_length=100)
+    description = blocks.TextBlock(required=False)
+
+    class Meta:
+        icon = "star"
+        label = "Sub Feature"
+
+
+class RetreatBlock(blocks.StructBlock):
     tag = blocks.CharBlock(max_length=50, required=False)
     heading = blocks.CharBlock(max_length=200)
-    subtitle = blocks.TextBlock()
-    image = ImageChooserBlock()
-    background_color = blocks.ChoiceBlock(choices=[
-        ("white", "White"),
-        ("light-blue", "Light Blue"),
-        ("blue", "Blue"),
-    ], default="white")
+    body = blocks.TextBlock()
+    sub_features = blocks.ListBlock(SubFeatureBlock(), min_num=0, label="Sub Features")
+    image = ImageChooserBlock(required=False)
+    ctas = blocks.ListBlock(CtaBlock(), min_num=0, label="CTA Buttons")
 
     class Meta:
-        template = "blocks/split_feature_block.html"
         icon = "horizontalrule"
-        label = "Split Feature Section"
+        label = "Section 3 – Retreat (light-blue, text-left/image-right)"
 
 
-class StepCardBlock(blocks.StructBlock):
-    image = ImageChooserBlock()
-    number = blocks.IntegerBlock()
-    heading = blocks.CharBlock(max_length=100)
-    subline = blocks.TextBlock()
+# ─────────────────────────────────────────────────────────────────
+# SECTION 4 · STEPS GRID
+# ─────────────────────────────────────────────────────────────────
+
+class StepBlock(blocks.StructBlock):
+    number = blocks.CharBlock(max_length=20, help_text="e.g. One, Two, Three")
+    heading = blocks.CharBlock(max_length=200)
+    subline = blocks.CharBlock(max_length=200, required=False)
+    image = ImageChooserBlock(required=False)
+    cta_label = blocks.CharBlock(max_length=100, default="Learn More", required=False)
+    cta_href = blocks.CharBlock(max_length=255, default="#learn-more", required=False)
 
     class Meta:
         icon = "doc-quarter"
@@ -82,94 +129,232 @@ class StepsGridBlock(blocks.StructBlock):
     tag = blocks.CharBlock(max_length=50, required=False)
     heading = blocks.CharBlock(max_length=200)
     subtitle = blocks.TextBlock(required=False)
-    steps = blocks.ListBlock(StepCardBlock(), min_num=3, max_num=3)
+    steps = blocks.ListBlock(StepBlock(), min_num=3, max_num=3, label="Steps (exactly 3)")
 
     class Meta:
-        template = "blocks/steps_grid_block.html"
         icon = "list-ol"
-        label = "Steps Grid"
+        label = "Section 4 – Steps Grid"
 
 
-class AmenityBlock(blocks.StructBlock):
-    name = blocks.CharBlock(max_length=100)
-    description = blocks.TextBlock(required=False)
+# ─────────────────────────────────────────────────────────────────
+# SECTION 5 · AMENITIES GRID
+# ─────────────────────────────────────────────────────────────────
+
+class AmenityItemBlock(blocks.StructBlock):
+    icon = blocks.ChoiceBlock(
+        choices=[
+            ("kitchen", "Kitchen"),
+            ("outdoor", "Outdoor"),
+            ("location", "Location"),
+            ("room", "Room"),
+            ("hot-tub", "Hot Tub"),
+            ("garden", "Garden"),
+        ],
+        required=False,
+    )
+    heading = blocks.CharBlock(max_length=200)
+    body = blocks.TextBlock(required=False)
+    note = blocks.TextBlock(required=False, help_text="Italic accessibility or info note")
+    cta = blocks.StructBlock([
+        ("label", blocks.CharBlock(max_length=100, required=False)),
+        ("href", blocks.CharBlock(max_length=255, required=False, default="#")),
+        ("style", blocks.CharBlock(max_length=50, required=False, default="outline-white")),
+    ], required=False)
 
     class Meta:
         icon = "star"
-        label = "Amenity"
+        label = "Amenity Item"
 
 
 class AmenitiesGridBlock(blocks.StructBlock):
     tag = blocks.CharBlock(max_length=50, required=False)
     heading = blocks.CharBlock(max_length=200)
     subtitle = blocks.TextBlock(required=False)
-    amenities = blocks.ListBlock(AmenityBlock())
+    amenities = blocks.ListBlock(AmenityItemBlock(), min_num=1, label="Amenity Items")
+    footer_cta = blocks.StructBlock([
+        ("label", blocks.CharBlock(max_length=100, required=False)),
+        ("href", blocks.CharBlock(max_length=255, required=False, default="#")),
+        ("style", blocks.CharBlock(max_length=50, required=False, default="text-arrow-white")),
+    ], required=False)
 
     class Meta:
-        template = "blocks/amenities_grid_block.html"
         icon = "grip"
-        label = "Amenities Grid"
+        label = "Section 5 – Amenities Grid (blue bg)"
 
 
-class CardBlock(blocks.StructBlock):
-    image = ImageChooserBlock()
-    heading = blocks.CharBlock(max_length=150)
-    body = blocks.TextBlock(required=False)
+# ─────────────────────────────────────────────────────────────────
+# SECTION 6 · FAMILY (split-feature-bg, light-blue, image-left)
+# ─────────────────────────────────────────────────────────────────
 
-    class Meta:
-        icon = "doc-quarter"
-        label = "Card"
-
-
-class CardsGridBlock(blocks.StructBlock):
-    tag = blocks.CharBlock(max_length=50, required=False)
-    heading = blocks.CharBlock(max_length=200)
-    subtitle = blocks.TextBlock(required=False)
-    cards = blocks.ListBlock(CardBlock())
-
-    class Meta:
-        template = "blocks/cards_grid_block.html"
-        icon = "grip"
-        label = "Cards Grid"
-
-
-class HostingSplitBlock(blocks.StructBlock):
-    tag = blocks.CharBlock(max_length=50, required=False)
-    heading = blocks.CharBlock(max_length=200)
-    subtitle = blocks.TextBlock(required=False)
-    image = ImageChooserBlock()
-
-    class Meta:
-        template = "blocks/hosting_split_block.html"
-        icon = "horizontalrule"
-        label = "Hosting Split"
-
-
-class StatBlock(blocks.StructBlock):
-    value = blocks.CharBlock(max_length=50)
-    label = blocks.CharBlock(max_length=100)
-    description = blocks.TextBlock(required=False)
+class StatItemBlock(blocks.StructBlock):
+    value = blocks.CharBlock(max_length=20)
+    label = blocks.CharBlock(max_length=200)
 
     class Meta:
         icon = "plus"
         label = "Stat"
 
 
-class StatsListBlock(blocks.StructBlock):
+class FamilyBlock(blocks.StructBlock):
+    tag = blocks.CharBlock(max_length=50, required=False)
+    heading = blocks.CharBlock(max_length=200)
+    body = blocks.TextBlock()
+    stats = blocks.ListBlock(StatItemBlock(), min_num=0, label="Stats")
+    image = ImageChooserBlock(required=False)
+    ctas = blocks.ListBlock(CtaBlock(), min_num=0, label="CTA Buttons")
+
+    class Meta:
+        icon = "horizontalrule"
+        label = "Section 6 – Family (light-blue, image-left/text-right)"
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 7 · CARDS GRID (Activities)
+# ─────────────────────────────────────────────────────────────────
+
+class CardItemBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(max_length=200)
+    body = blocks.TextBlock(required=False)
+    image = ImageChooserBlock(required=False)
+
+    class Meta:
+        icon = "doc-quarter"
+        label = "Activity Card"
+
+
+class CardsGridBlock(blocks.StructBlock):
     tag = blocks.CharBlock(max_length=50, required=False)
     heading = blocks.CharBlock(max_length=200)
     subtitle = blocks.TextBlock(required=False)
-    stats = blocks.ListBlock(StatBlock(), min_num=3, max_num=3)
+    cards = blocks.ListBlock(CardItemBlock(), min_num=1, label="Activity Cards")
+    footer_cta = blocks.StructBlock([
+        ("label", blocks.CharBlock(max_length=100, required=False)),
+        ("href", blocks.CharBlock(max_length=255, required=False, default="#")),
+        ("style", blocks.CharBlock(max_length=50, required=False, default="outline-dark")),
+    ], required=False)
 
     class Meta:
-        template = "blocks/stats_list_block.html"
+        icon = "grip"
+        label = "Section 7 – Cards Grid (Activities)"
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 8 · HOSTING SPLIT
+# ─────────────────────────────────────────────────────────────────
+
+class AccordionItemBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(max_length=200)
+    body = blocks.TextBlock()
+
+    class Meta:
+        icon = "collapse-down"
+        label = "Accordion Item"
+
+
+class HostingSplitBlock(blocks.StructBlock):
+    tag = blocks.CharBlock(max_length=50, required=False)
+    heading = blocks.CharBlock(max_length=200)
+    subtitle = blocks.TextBlock(required=False)
+    image = ImageChooserBlock(required=False)
+    ctas = blocks.ListBlock(CtaBlock(), min_num=0, label="CTA Buttons")
+    accordion_items = blocks.ListBlock(AccordionItemBlock(), min_num=0, label="Accordion Items")
+
+    class Meta:
+        icon = "horizontalrule"
+        label = "Section 8 – Hosting Split (blue bg)"
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 9 · ESCAPE SPLIT
+# ─────────────────────────────────────────────────────────────────
+
+class ListItemBlock(blocks.StructBlock):
+    heading = blocks.CharBlock(max_length=200)
+    body = blocks.TextBlock()
+
+    class Meta:
+        icon = "list-ul"
+        label = "List Item"
+
+
+class EscapeSplitBlock(blocks.StructBlock):
+    tag = blocks.CharBlock(max_length=50, required=False)
+    heading = blocks.CharBlock(max_length=200)
+    subtitle = blocks.TextBlock(required=False)
+    image = ImageChooserBlock(required=False)
+    ctas = blocks.ListBlock(CtaBlock(), min_num=0, label="CTA Buttons")
+    list_items = blocks.ListBlock(ListItemBlock(), min_num=0, label="Divider List Items")
+
+    class Meta:
+        icon = "horizontalrule"
+        label = "Section 9 – Escape Split (white bg)"
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 10 · STATS GRID (Details)
+# ─────────────────────────────────────────────────────────────────
+
+class StatBoxBlock(blocks.StructBlock):
+    value = blocks.CharBlock(max_length=20)
+    label = blocks.CharBlock(max_length=100)
+    description = blocks.TextBlock(required=False)
+
+    class Meta:
         icon = "plus"
-        label = "Stats List"
+        label = "Stat Box"
 
 
-class FAQItemBlock(blocks.StructBlock):
-    question = blocks.CharBlock(max_length=200)
+class StatsGridBlock(blocks.StructBlock):
+    tag = blocks.CharBlock(max_length=50, required=False)
+    heading = blocks.CharBlock(max_length=200)
+    subtitle = blocks.TextBlock(required=False)
+    stats = blocks.ListBlock(StatBoxBlock(), min_num=1, label="Stat Boxes")
+    cta = blocks.StructBlock([
+        ("label", blocks.CharBlock(max_length=100, required=False)),
+        ("href", blocks.CharBlock(max_length=255, required=False, default="#")),
+        ("style", blocks.CharBlock(max_length=50, required=False, default="outline-white")),
+    ], required=False)
+
+    class Meta:
+        icon = "plus"
+        label = "Section 10 – Stats Grid (Details, blue bg)"
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 11 · PLACE / NEWBURGH
+# ─────────────────────────────────────────────────────────────────
+
+class LocationItemBlock(blocks.StructBlock):
+    name = blocks.CharBlock(max_length=100)
+    address = blocks.CharBlock(max_length=200)
+    link_label = blocks.CharBlock(max_length=100, required=False)
+    link_href = blocks.CharBlock(max_length=255, required=False, default="#")
+
+    class Meta:
+        icon = "site"
+        label = "Location"
+
+
+class PlaceSplitBlock(blocks.StructBlock):
+    tag = blocks.CharBlock(max_length=50, required=False)
+    heading = blocks.CharBlock(max_length=200)
+    subtitle = blocks.TextBlock(required=False)
+    locations = blocks.ListBlock(LocationItemBlock(), min_num=0, label="Locations")
+    image = ImageChooserBlock(required=False)
+
+    class Meta:
+        icon = "site"
+        label = "Section 11 – Place / Newburgh (light-blue bg)"
+
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 12 · FAQ ACCORDION
+# ─────────────────────────────────────────────────────────────────
+
+class FaqItemBlock(blocks.StructBlock):
+    question = blocks.CharBlock(max_length=300)
     answer = blocks.TextBlock()
+    default_open = blocks.BooleanBlock(required=False, default=False)
 
     class Meta:
         icon = "help"
@@ -179,32 +364,55 @@ class FAQItemBlock(blocks.StructBlock):
 class FaqAccordionBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=200)
     subtitle = blocks.TextBlock(required=False)
-    faq_items = blocks.ListBlock(FAQItemBlock())
+    items = blocks.ListBlock(FaqItemBlock(), min_num=1, label="FAQ Items")
     footer_heading = blocks.CharBlock(max_length=200, required=False)
     footer_body = blocks.TextBlock(required=False)
+    footer_cta = blocks.StructBlock([
+        ("label", blocks.CharBlock(max_length=100, required=False)),
+        ("href", blocks.CharBlock(max_length=255, required=False, default="#")),
+        ("style", blocks.CharBlock(max_length=50, required=False, default="primary-blue")),
+    ], required=False)
 
     class Meta:
-        template = "blocks/faq_accordion_block.html"
         icon = "help"
-        label = "FAQ Accordion"
+        label = "Section 12 – FAQ Accordion"
 
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 13 · CTA HERO
+# ─────────────────────────────────────────────────────────────────
 
 class CtaHeroBlock(blocks.StructBlock):
     heading = blocks.CharBlock(max_length=200)
     subtitle = blocks.TextBlock(required=False)
-    image = ImageChooserBlock()
-    primary_cta_text = blocks.CharBlock(max_length=100, required=False)
-    primary_cta_url = blocks.URLBlock(required=False)
+    image = ImageChooserBlock(required=False)
+    ctas = blocks.ListBlock(CtaBlock(), min_num=0, label="CTA Buttons")
 
     class Meta:
-        template = "blocks/cta_hero_block.html"
         icon = "image"
-        label = "CTA Hero"
+        label = "Section 13 – CTA Hero (light-blue bg)"
 
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 14 · CONTACT SPLIT
+# ─────────────────────────────────────────────────────────────────
 
 class ContactItemBlock(blocks.StructBlock):
+    icon = blocks.ChoiceBlock(
+        choices=[
+            ("email", "Email"),
+            ("phone", "Phone"),
+            ("location", "Location"),
+        ],
+        default="email",
+    )
     label = blocks.CharBlock(max_length=100)
-    content = blocks.TextBlock()
+    sub = blocks.CharBlock(max_length=200, required=False)
+    value = blocks.CharBlock(max_length=300, required=False)
+    href = blocks.CharBlock(max_length=500, required=False)
+    cta_label = blocks.CharBlock(max_length=100, required=False)
+    cta_href = blocks.CharBlock(max_length=500, required=False)
+    cta_style = blocks.CharBlock(max_length=50, required=False, default="outline-white")
 
     class Meta:
         icon = "link"
@@ -215,86 +423,49 @@ class ContactSplitBlock(blocks.StructBlock):
     tag = blocks.CharBlock(max_length=50, required=False)
     heading = blocks.CharBlock(max_length=200)
     subtitle = blocks.TextBlock(required=False)
-    contact_items = blocks.ListBlock(ContactItemBlock())
-    map_embed_url = blocks.URLBlock(required=False)
+    contact_items = blocks.ListBlock(ContactItemBlock(), min_num=0, label="Contact Items")
+    map_embed_url = blocks.URLBlock(required=False, help_text="Google Maps embed URL (iframe src)")
+    map_alt = blocks.CharBlock(max_length=200, required=False, default="Map")
 
     class Meta:
-        template = "blocks/contact_split_block.html"
         icon = "link"
-        label = "Contact Split"
+        label = "Section 14 – Contact Split (blue bg)"
 
+
+# ─────────────────────────────────────────────────────────────────
+# SECTION 15 · NEWSLETTER
+# ─────────────────────────────────────────────────────────────────
 
 class NewsletterBlock(blocks.StructBlock):
-    heading = blocks.CharBlock(max_length=200)
+    heading = blocks.CharBlock(max_length=300)
     subtitle = blocks.TextBlock(required=False)
-    placeholder = blocks.CharBlock(max_length=100, default="Enter your email")
-    button_text = blocks.CharBlock(max_length=50, default="Subscribe")
+    input_placeholder = blocks.CharBlock(max_length=100, default="Enter your email")
+    submit_label = blocks.CharBlock(max_length=50, default="Sign up")
+    disclaimer = blocks.TextBlock(required=False)
 
     class Meta:
-        template = "blocks/newsletter_block.html"
         icon = "mail"
-        label = "Newsletter"
+        label = "Section 15 – Newsletter"
 
 
-class ImageSectionBlock(blocks.StructBlock):
-    heading = blocks.CharBlock(max_length=200, required=False)
-    image = ImageChooserBlock()
-    caption = blocks.TextBlock(required=False)
-    alignment = blocks.ChoiceBlock(
-        choices=[
-            ("left", "Left"),
-            ("center", "Center"),
-            ("right", "Right"),
-        ],
-        default="center",
-    )
-
-    class Meta:
-        template = "blocks/image_section_block.html"
-        icon = "image"
-        label = "Image Section"
-
-
-class RollingGalleryRowBlock(blocks.StructBlock):
-    images = blocks.ListBlock(ImageChooserBlock(), min_num=1)
-
-    class Meta:
-        icon = "image"
-        label = "Gallery Row"
-
-
-class RollingGalleryBlock(blocks.StructBlock):
-    heading = blocks.CharBlock(max_length=200, required=False)
-    subtitle = blocks.TextBlock(required=False)
-    alignment = blocks.ChoiceBlock(
-        choices=[
-            ("left", "Left"),
-            ("center", "Center"),
-            ("right", "Right"),
-        ],
-        default="center",
-    )
-    rows = blocks.ListBlock(RollingGalleryRowBlock(), min_num=2, max_num=2)
-
-    class Meta:
-        template = "blocks/rolling_gallery_block.html"
-        icon = "image"
-        label = "Rolling Gallery"
-
+# ─────────────────────────────────────────────────────────────────
+# HOME PAGE MODEL
+# ─────────────────────────────────────────────────────────────────
 
 class HomePage(Page):
     body = StreamField(
         [
             ("hero", HeroBlock()),
             ("feature_list", FeatureListBlock()),
-            ("image_section", ImageSectionBlock()),
-            ("rolling_gallery", RollingGalleryBlock()),
-            ("split_feature", SplitFeatureBlock()),
+            ("retreat", RetreatBlock()),
             ("steps_grid", StepsGridBlock()),
             ("amenities_grid", AmenitiesGridBlock()),
+            ("family", FamilyBlock()),
             ("cards_grid", CardsGridBlock()),
             ("hosting_split", HostingSplitBlock()),
-            ("stats_list", StatsListBlock()),
+            ("escape_split", EscapeSplitBlock()),
+            ("stats_grid", StatsGridBlock()),
+            ("place_split", PlaceSplitBlock()),
             ("faq_accordion", FaqAccordionBlock()),
             ("cta_hero", CtaHeroBlock()),
             ("contact_split", ContactSplitBlock()),
@@ -308,4 +479,5 @@ class HomePage(Page):
         FieldPanel("body", classname="full"),
     ]
 
-
+    class Meta:
+        verbose_name = "Home Page"

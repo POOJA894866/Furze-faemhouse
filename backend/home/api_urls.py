@@ -1,10 +1,6 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
-from .api_views import HomePageViewSet
-
-router = DefaultRouter()
-router.register(r"pages", HomePageViewSet, basename="page")
+from django.urls import path
+from .api_views import homepage_api
 
 urlpatterns = [
-    path("", include(router.urls)),
+    path("homepage/", homepage_api, name="api-homepage"),
 ]

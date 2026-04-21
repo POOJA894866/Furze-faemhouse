@@ -1,13 +1,36 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags wagtailimages_tags %}
 
 {% block content %}
-  <h1>{{ page.title }}</h1>
-  <div class="page-stream">
-    {% for block in page.body %}
-      {{ block }}
-    {% empty %}
-      <p>No content has been added yet. Use the Wagtail admin to add sections.</p>
-    {% endfor %}
-  </div>
+<style>
+  .redirect-notice {
+    font-family: system-ui, sans-serif;
+    max-width: 500px;
+    margin: 80px auto;
+    text-align: center;
+    padding: 40px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8faff;
+  }
+  .redirect-notice h1 { font-size: 1.4rem; color: #1a202c; margin-bottom: 8px; }
+  .redirect-notice p  { color: #555; font-size: 0.95rem; margin-bottom: 24px; }
+  .redirect-notice a  {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .redirect-notice a:hover { background: #1d4ed8; }
+  .admin-link { margin-top: 20px; display: block; color: #2563eb; font-size: 0.85rem; }
+</style>
+<div class="redirect-notice">
+  <h1>Furze Farmhouse</h1>
+  <p>The React frontend is running at <strong>localhost:5173</strong>.<br>
+     This Wagtail server only provides the API and admin.</p>
+  <a href="http://localhost:5173/">Open React App →</a>
+  <a class="admin-link" href="/admin/">Go to Wagtail Admin</a>
+</div>
 {% endblock %}
